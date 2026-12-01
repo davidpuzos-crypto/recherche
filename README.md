@@ -32,7 +32,27 @@ Le dossier `assets` contient la feuille de style (`css/site.css`), le script (`j
 3. Retirer le domaine `www.tisselia.fr` des réglages Pages de l'ancien dépôt, puis l'indiquer ici dans le champ « Custom domain ». GitHub crée alors le fichier `CNAME`.
 4. Cocher « Enforce HTTPS » une fois le certificat délivré.
 
-Les adresses canoniques, le plan du site (`sitemap.xml`) et l'image de partage supposent que le site est servi à l'adresse `https://www.tisselia.fr/`.
+Les adresses canoniques, le plan du site (`sitemap.xml`) et les images de partage supposent que le site est servi à l'adresse `https://www.tisselia.fr/`.
+
+## Référencement et partage
+
+Ce qui est en place dans chaque page :
+
+* un titre et une description propres à la page, d'une longueur adaptée aux résultats de recherche ;
+* une adresse canonique, pour qu'une même page ne soit pas indexée sous deux adresses ;
+* les balises de partage lues par LinkedIn, WhatsApp, Facebook, X, Slack et les messageries, avec une image de 1200 × 630 pixels (`partage.png` pour tout le site, `partage-recherche.png` pour la page de recherche) ;
+* des données structurées (schema.org) qui décrivent l'association, son adresse, ses numéros SIREN et RNA, ses fondateurs, le site et le projet de recherche ;
+* un plan du site (`sitemap.xml`), un fichier `robots.txt`, des icônes pour les onglets, les téléphones et les résultats de recherche.
+
+Ce qu'il reste à faire une fois le site en ligne :
+
+1. Déclarer le site dans la Google Search Console (propriété de type « Domaine », validée par un enregistrement DNS), puis y soumettre `https://www.tisselia.fr/sitemap.xml`. Faire de même dans Bing Webmaster Tools, qui alimente aussi d'autres moteurs.
+2. Sur tisselia.com, remplacer la page `/laboratoire/` par une redirection permanente (301) vers `https://www.tisselia.fr/`. L'accueil du nouveau site reprend le texte de cette page. Sans redirection, les moteurs verraient deux fois le même contenu et garderaient l'ancienne page.
+3. Ajouter sur tisselia.com un lien vers tisselia.fr. Un lien depuis un site déjà connu est le moyen le plus rapide de faire découvrir le nouveau.
+4. Avant de partager une page sur LinkedIn, passer son adresse dans l'outil Post Inspector de LinkedIn. Il affiche l'aperçu et force sa mise à jour quand l'image ou le titre ont changé.
+5. Mettre à jour le site déclaré au répertoire national des associations, qui indique encore tisselia.com.
+
+Quand une page change, mettre à jour sa date dans `sitemap.xml` (balise `lastmod`).
 
 ## Voir le site sur son ordinateur
 
@@ -46,17 +66,43 @@ python3 -m http.server 8000
 
 * L'en-tête et le pied de page sont répétés dans chaque page. Un changement de menu doit être reporté dans les sept fichiers.
 * Les textes suivent la typographie française. Les espaces insécables sont écrites `&nbsp;` (avant les deux-points, dans les guillemets, avant le signe %) et `&#8239;` (avant le point d'interrogation, le point d'exclamation et le point-virgule).
-* Pour ajouter une publication, copier un bloc `<li class="pub">` dans `publications.html`.
+* Le titre et la description d'une page figurent plusieurs fois dans son en-tête (balises `title`, `description`, `og:` et `twitter:`, données structurées). Les modifier partout à la fois.
+
+### Ajouter une publication
+
+Dans `publications.html`, ajouter un bloc dans une liste `<ul class="pubs">`. Pour une première publication scientifique, créer une section sur le modèle de « Dans la presse ».
+
+```html
+<li class="pub">
+  <p class="pub__kind">Article scientifique <span class="tag">2027</span></p>
+  <div>
+    <h3 class="pub__title"><a href="https://adresse-de-l-article">Titre de l'article</a></h3>
+    <p class="pub__ref">Auteurs, revue <cite>Nom de la revue</cite>, numéro, pages.</p>
+  </div>
+</li>
+```
 
 ## Identité visuelle
 
 L'identité est propre à l'association et ne reprend pas la charte de la société Tisselia.
 
-* Le signe réunit deux cercles et un carré. Les cercles figurent les personnes, le carré la machine.
+* Le signe est une tuile qui porte un carré et deux cercles. Le carré figure la machine, les cercles les personnes.
 * Trois couleurs, le blanc du papier, l'encre (`#16140f`) et le jaune (`#ffd84d`).
 * Trois polices libres, hébergées sur le site. Young Serif pour les titres, Schibsted Grotesk pour le texte, Spline Sans Mono pour les repères. Leurs licences (SIL Open Font License) sont dans `assets/fonts`.
 
 Le site ne dépose aucun cookie et n'appelle aucun service tiers.
+
+### Les fichiers du logo
+
+Ils sont dans `assets/img`. Les lettres y sont vectorisées, les fichiers s'utilisent donc sans installer de police.
+
+| Fichier | Usage |
+| --- | --- |
+| `logo.svg` | Logo complet, pour un fond clair ou jaune |
+| `logo-inverse.svg` | Logo complet, pour un fond sombre |
+| `logo.png` | Logo complet sur fond transparent, pour les documents |
+| `signe.svg` | Le signe seul |
+| `icone-512.png` | Le signe sur fond jaune, pour une photo de profil |
 
 ## Illustrations et photos
 

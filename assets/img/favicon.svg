@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Tisselia Social Lab</title>
-  <rect width="64" height="64" fill="#ffd84d"/>
-  <rect x="22" y="9" width="20" height="20" fill="#16140f"/>
-  <circle cx="19" cy="44" r="11" fill="#16140f"/>
-  <circle cx="45" cy="44" r="9" fill="#ffffff" stroke="#16140f" stroke-width="4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="titre"><title id="titre">Tisselia Social Lab</title><g><rect width="100" height="100" fill="#ffd84d"/><rect x="36" y="14" width="28" height="28" fill="#ffffff"/><circle cx="29" cy="71" r="15" fill="#16140f"/><circle cx="71" cy="71" r="11.7" fill="none" stroke="#16140f" stroke-width="6.6"/></g></svg>
