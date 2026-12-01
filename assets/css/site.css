@@ -86,7 +86,7 @@
 
   /* Mouvement */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --wall-tile: clamp(8.5rem, calc((50vw - 8.5rem) / 3.5), 10.5rem);
+  --wall-tile: clamp(8.5rem, calc((50vw - 8.5rem) / 3.5), max(10.5rem, calc((50vw - 8.5rem) / 4.6)));
 }
 
 /* --------------------------------------------------------------------------

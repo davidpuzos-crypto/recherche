@@ -80,6 +80,8 @@ Pour voir le résultat sur son ordinateur, lancer la commande suivante puis ouvr
 python3 -m http.server 8000
 ```
 
+Il faut aussi reconstruire les pages après toute modification de `assets/css/site.css` ou de `assets/js/site.js`. Le script inscrit dans chaque page l'empreinte de ces deux fichiers (`site.css?v=…`). Ainsi, après une mise à jour, le navigateur d'un visiteur ne peut pas afficher une page neuve avec un ancien fichier gardé en mémoire.
+
 Le script s'occupe de la typographie française. Dans les sources, on écrit le texte normalement, avec une apostrophe droite et une espace simple avant les deux-points, le point d'interrogation, le point-virgule et le signe %. Il met aussi à jour la date des pages dans `sitemap.xml`.
 
 Les sources emploient quelques raccourcis entre doubles accolades.

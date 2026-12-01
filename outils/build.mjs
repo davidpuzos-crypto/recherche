@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { expandTiles } from './tuiles.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -11,6 +12,12 @@ const OUT = process.argv[2] || join(here, '..');
 const SITE = 'https://tisselia.fr/';
 const TODAY = process.env.DATE_SITE || new Date().toISOString().slice(0, 10);
 const layout = readFileSync(join(here, 'gabarit.html'), 'utf8');
+
+// L'adresse de la feuille de style et du script porte l'empreinte de leur contenu. Quand l'un des deux
+// change, son adresse change aussi : le navigateur ne peut plus afficher une page neuve avec un ancien
+// fichier gardé en mémoire. Il faut donc reconstruire les pages après toute modification de ces fichiers.
+const stamp = (file) => createHash('sha256').update(readFileSync(join(OUT, file))).digest('hex').slice(0, 10);
+const versions = { css: stamp('assets/css/site.css'), js: stamp('assets/js/site.js') };
 const icons = {
   arrow: '<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
   out: '<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 5H5v14h14v-5M14 5h5v5M19 5l-8 8"/></svg>',
@@ -162,6 +169,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html') && (p
     .replace(/\{\{robots\}\}/g, meta.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1')
     .replace(/\{\{social\}\}/g, social)
     .replace(/\{\{jsonld\}\}/g, () => jsonld(meta, url))
+    .replace(/\{\{v:(css|js)\}\}/g, (_, k) => versions[k])
     .replace(/\{\{icon:(\w+)\}\}/g, (_, k) => icons[k]);
   html = expandTiles(expandMarks(html));
   // Lien courant dans la navigation
