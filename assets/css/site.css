@@ -1476,12 +1476,14 @@ mark {
   opacity: 0.6;
 }
 
+/* La lune tient dans la marge haute de la section : elle ne passe jamais derrière un texte */
 .night__moon {
+  --moon: clamp(5.5rem, 12vw, 10rem);
   position: absolute;
-  top: clamp(-2.5rem, -3vw, -1rem);
-  right: clamp(-3rem, -2vw, -1rem);
+  top: calc(var(--moon) * -0.3);
+  right: calc(var(--moon) * -0.12);
   z-index: -1;
-  width: clamp(8rem, 20vw, 17rem);
+  width: var(--moon);
   height: auto;
 }
 
@@ -3346,11 +3348,11 @@ mark {
 
 @keyframes moon {
   from {
-    transform: rotate(-7deg) translateY(0.5rem);
+    transform: rotate(-7deg);
   }
 
   to {
-    transform: rotate(6deg) translateY(-0.25rem);
+    transform: rotate(6deg);
   }
 }
 
