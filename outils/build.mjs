@@ -1,9 +1,10 @@
 // Assemble les pages du site à partir d'un gabarit commun et des sources du dossier « pages ».
 // Usage, depuis la racine du dépôt : node outils/build.mjs
 // Le résultat (les fichiers .html de la racine et sitemap.xml) est publié tel quel par GitHub Pages.
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { expandTiles } from './tuiles.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -11,11 +12,23 @@ const OUT = process.argv[2] || join(here, '..');
 const SITE = 'https://tisselia.fr/';
 const TODAY = process.env.DATE_SITE || new Date().toISOString().slice(0, 10);
 const layout = readFileSync(join(here, 'gabarit.html'), 'utf8');
+
+// L'adresse de la feuille de style et du script porte l'empreinte de leur contenu. Quand l'un des deux
+// change, son adresse change aussi : le navigateur ne peut plus afficher une page neuve avec un ancien
+// fichier gardé en mémoire. Il faut donc reconstruire les pages après toute modification de ces fichiers.
+const stamp = (file) => createHash('sha256').update(readFileSync(join(OUT, file))).digest('hex').slice(0, 10);
+const versions = { css: stamp('assets/css/site.css'), js: stamp('assets/js/site.js') };
+
+// Le projet associatif (PDF). Pour le remplacer, garder le même nom de fichier et reconstruire :
+// la taille affichée dans les pages se met à jour toute seule.
+const DOC = 'assets/docs/le-village-et-la-machine-projet-associatif.pdf';
+const docSize = (statSync(join(OUT, DOC)).size / 1e6).toFixed(1).replace('.', ',') + '&nbsp;Mo';
 const icons = {
   arrow: '<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
   out: '<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 5H5v14h14v-5M14 5h5v5M19 5l-8 8"/></svg>',
   mail: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>',
   copy: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>',
+  down: '<svg class="icon icon--down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v12M6.5 10.5L12 16l5.5-5.5M5 20h14"/></svg>',
 };
 
 // Le signe : une tuile, un carré (la machine) au-dessus de deux cercles (les personnes).
@@ -91,10 +104,15 @@ const orgFull = {
 const orgShort = { '@type': ['NGO', 'ResearchOrganization'], '@id': ORG, name: 'Tisselia Social Lab', url: SITE };
 const website = { '@type': 'WebSite', '@id': WEBSITE, url: SITE, name: 'Tisselia Social Lab', alternateName: 'Tisselia Social Lab, association de recherche', inLanguage: 'fr-FR', publisher: { '@id': ORG } };
 const project = {
-  '@type': 'ResearchProject', '@id': SITE + 'recherche.html#recherche', name: 'Parentalité et intelligence artificielle',
+  '@type': 'ResearchProject', '@id': SITE + 'recherche.html#recherche', name: 'Le village et la machine',
+  alternateName: 'Parentalité et intelligence artificielle',
   description: 'Recherche sur ce que le recours à l’IA générative, par les parents comme par les professionnels, change à la relation de soin et d’accompagnement autour du jeune enfant.',
   url: SITE + 'recherche.html', foundingDate: '2025', parentOrganization: { '@id': ORG }, member: personRefs,
   keywords: 'intelligence artificielle générative, parentalité, périnatalité, petite enfance, accompagnement, violences éducatives ordinaires',
+  subjectOf: {
+    '@type': 'DigitalDocument', name: 'Le village et la machine. Projet associatif de Tisselia Social Lab, 2027-2029',
+    url: SITE + DOC, encodingFormat: 'application/pdf', inLanguage: 'fr-FR', publisher: { '@id': ORG },
+  },
 };
 
 function jsonld(meta, url) {
@@ -134,6 +152,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html') && (p
   let content = raw.slice(mm[0].length);
   content = content.replace(/\{\{icon:(\w+)\}\}/g, (_, k) => { if (!icons[k]) throw new Error('icône inconnue ' + k); return icons[k]; });
   content = content.replace(/\{\{url\}\}/g, url).replace(/\{\{url_enc\}\}/g, encodeURIComponent(url));
+  content = content.replace(/\{\{doc:url\}\}/g, DOC).replace(/\{\{doc:taille\}\}/g, docSize);
   content = expandTiles(expandMarks(content));
   content = typoHtml(content);
   const ogImage = meta.og_image || 'partage.png';
@@ -162,6 +181,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html') && (p
     .replace(/\{\{robots\}\}/g, meta.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1')
     .replace(/\{\{social\}\}/g, social)
     .replace(/\{\{jsonld\}\}/g, () => jsonld(meta, url))
+    .replace(/\{\{v:(css|js)\}\}/g, (_, k) => versions[k])
     .replace(/\{\{icon:(\w+)\}\}/g, (_, k) => icons[k]);
   html = expandTiles(expandMarks(html));
   // Lien courant dans la navigation
@@ -190,6 +210,7 @@ if (sitemap.length) {
   // L'accueil d'abord, puis les pages dans l'ordre du menu.
   const order = ['', 'recherche.html', 'association.html', 'publications.html', 'contact.html', 'mentions-legales.html'];
   sitemap.sort((a, b) => order.findIndex((p) => a.includes(`<loc>${SITE}${p}</loc>`)) - order.findIndex((p) => b.includes(`<loc>${SITE}${p}</loc>`)));
+  sitemap.push(`  <url><loc>${SITE}${DOC}</loc><lastmod>${TODAY}</lastmod></url>`);
   writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`);
 }
 console.log(report.join('\n'));

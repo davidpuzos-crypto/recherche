@@ -16,7 +16,7 @@ Le site est fait de pages HTML simples, publiées telles quelles par GitHub Page
 | `mentions-legales.html` | Mentions légales et données personnelles |
 | `404.html` | Page affichée quand une adresse n'existe pas |
 
-Le dossier `assets` contient la feuille de style (`css/site.css`), le script (`js/site.js`), les polices (`fonts`) et les images (`img`).
+Le dossier `assets` contient la feuille de style (`css/site.css`), le script (`js/site.js`), les polices (`fonts`), les images (`img`) et le projet associatif (`docs`).
 
 ## Ce qu'il reste à compléter
 
@@ -80,6 +80,8 @@ Pour voir le résultat sur son ordinateur, lancer la commande suivante puis ouvr
 python3 -m http.server 8000
 ```
 
+Il faut aussi reconstruire les pages après toute modification de `assets/css/site.css` ou de `assets/js/site.js`. Le script inscrit dans chaque page l'empreinte de ces deux fichiers (`site.css?v=…`). Ainsi, après une mise à jour, le navigateur d'un visiteur ne peut pas afficher une page neuve avec un ancien fichier gardé en mémoire.
+
 Le script s'occupe de la typographie française. Dans les sources, on écrit le texte normalement, avec une apostrophe droite et une espace simple avant les deux-points, le point d'interrogation, le point-virgule et le signe %. Il met aussi à jour la date des pages dans `sitemap.xml`.
 
 Les sources emploient quelques raccourcis entre doubles accolades.
@@ -119,6 +121,20 @@ La page de l'association liste les chantiers en cours. Chacun est un bloc de `ou
   <p class="work__text">Texte du chantier.</p>
 </li>
 ```
+
+## Le projet associatif
+
+Le projet associatif, *Le village et la machine*, est le fichier `assets/docs/le-village-et-la-machine-projet-associatif.pdf`. Il se télécharge depuis l'accueil, la page de recherche, la page de l'association (section « Notre projet associatif »), la page des publications et la page de contact. Le plan du site le signale aux moteurs de recherche.
+
+Pour publier une nouvelle version :
+
+1. L'exporter depuis le fichier source en qualité standard (150 à 200 points par pouce) plutôt qu'en qualité impression, pour garder un fichier léger.
+2. Lui donner exactement le même nom que l'ancien et le placer dans `assets/docs`, à la place de l'ancien.
+3. Reconstruire les pages avec `node outils/build.mjs`. La taille affichée dans les pages se met à jour toute seule. Si le nombre de pages change, corriger « 17 pages » dans les sources.
+
+La version en ligne a été allégée de 16,5 Mo à 6,3 Mo, sans changer son contenu, et son titre interne a été corrigé. Les images des pages sont passées à 200 points par pouce, et la couche de texte est conservée pour la recherche et les lecteurs d'écran.
+
+La couverture affichée sur la page de l'association est `assets/img/projet-associatif-couverture-480.jpg` (et sa version en double définition, `-960.jpg`). Il faut la remplacer si la couverture du document change.
 
 ## Identité visuelle
 
