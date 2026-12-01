@@ -71,25 +71,13 @@
       </ul>
     </div>
 
-    <figure class="tiers">
-      <div class="tiers__stage">
-        <svg viewBox="0 0 520 456" role="img" aria-labelledby="tiers-titre tiers-desc">
-          <title id="tiers-titre">Le tiers</title>
-          <desc id="tiers-desc">Deux cercles reliés par un trait représentent une personne et celles et ceux qui l’accompagnent. Un carré, l’IA, vient se relier à l’un et à l’autre et forme avec eux un triangle.</desc>
-          <g fill="none" stroke="#16140f" stroke-width="4">
-            <path d="M110 346H410"/>
-            <path class="tiers__link--new" pathLength="1" d="M110 346L260 96"/>
-            <path class="tiers__link--new" pathLength="1" d="M410 346L260 96"/>
-          </g>
-          <circle cx="110" cy="346" r="104" fill="#16140f"/>
-          <circle cx="410" cy="346" r="102" fill="#ffffff" stroke="#16140f" stroke-width="4"/>
-          <rect class="tiers__square" x="184" y="20" width="152" height="152" fill="#16140f"/>
-        </svg>
-        <span class="tiers__label tiers__label--machine" aria-hidden="true">une IA</span>
-        <span class="tiers__label tiers__label--person" aria-hidden="true">une personne</span>
-        <span class="tiers__label tiers__label--others" aria-hidden="true">celles et ceux<br>qui l’accompagnent</span>
+    <figure class="hero__art">
+      <div class="mosaic" aria-hidden="true">
+        <span class="tile tile--ink"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-ac" cx="45" cy="53" r="28"/><circle class="t-bg" cx="58" cy="42" r="25"/><circle class="t-fg" cx="77" cy="22" r="3"/><circle class="t-fg" cx="85" cy="61" r="2.5"/><circle class="t-fg" cx="68" cy="81" r="3"/></svg></span><span class="tile tile--sun"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-fg" cx="50" cy="50" r="38"/></svg></span><span class="tile tile--paper"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-fg" cx="20" cy="20" r="6"/><circle class="t-fg" cx="40" cy="20" r="6"/><circle class="t-fg" cx="60" cy="20" r="6"/><circle class="t-fg" cx="80" cy="20" r="6"/><circle class="t-fg" cx="20" cy="40" r="6"/><circle class="t-fg" cx="40" cy="40" r="6"/><circle class="t-ac" cx="60" cy="40" r="8.5"/><circle class="t-fg" cx="80" cy="40" r="6"/><circle class="t-fg" cx="20" cy="60" r="6"/><circle class="t-fg" cx="40" cy="60" r="6"/><circle class="t-fg" cx="60" cy="60" r="6"/><circle class="t-fg" cx="80" cy="60" r="6"/><circle class="t-fg" cx="20" cy="80" r="6"/><circle class="t-fg" cx="40" cy="80" r="6"/><circle class="t-fg" cx="60" cy="80" r="6"/><circle class="t-fg" cx="80" cy="80" r="6"/></svg></span>
+        <span class="tile tile--paper"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="t-fg" d="M45 18a32 32 0 0 0 0 64z"/><path class="t-ac" d="M55 18a32 32 0 0 1 0 64z"/></svg></span><span class="tile tile--ink tile--arrive"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect class="t-fg" x="18" y="18" width="64" height="64"/><path class="t-bg" d="M30 32h40v7H30zM30 46.5h28v7H30zM30 61h17v7H30z"/><rect class="t-ac" x="52" y="61" width="7" height="7"/></svg></span><span class="tile tile--sun"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-fg-s" cx="50" cy="50" r="32" stroke-width="12"/></svg></span>
+        <span class="tile tile--pale"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="t-fg" d="M18 19h64v8H18zM18 33h50v8H18zM18 47h58v8H18zM18 61h40v8H18z"/><rect class="t-ac" x="18" y="75" width="26" height="8"/></svg></span><span class="tile tile--paper"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect class="t-fg" x="27" y="46.5" width="46" height="7"/><circle class="t-fg" cx="27" cy="50" r="17"/><circle class="t-bg" cx="73" cy="50" r="17"/><circle class="t-fg-s" cx="73" cy="50" r="13.5" stroke-width="7"/></svg></span><span class="tile tile--ink"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-fg" cx="50" cy="50" r="38"/><circle class="t-ac" cx="62" cy="61" r="14"/></svg></span>
       </div>
-      <figcaption>Un troisième venu transforme une relation à deux par sa seule présence. C’est ce déplacement que nous étudions.</figcaption>
+      <figcaption>Un cercle pour chaque personne, un carré pour la machine qui s’invite entre elles.</figcaption>
     </figure>
   </div>
 </section>
@@ -178,61 +166,40 @@
       <p class="section__intro">Il y a plus d’un siècle, le sociologue Georg Simmel montrait qu’un troisième venu transforme une relation à deux par sa seule présence. Nous appelons l’IA un <mark>tiers actant</mark>, ou plus simplement un tiers algorithmique. Elle n’a ni intention ni vie intérieure, mais elle parle, rassure et conseille comme une personne.</p>
     </div>
     <div>
-      <ol class="findings">
+      <figure class="tiers">
+        <div class="tiers__stage">
+          <svg viewBox="0 0 520 400" role="img" aria-labelledby="tiers-titre tiers-desc">
+            <title id="tiers-titre">Le tiers</title>
+            <desc id="tiers-desc">Deux cercles reliés par un trait représentent le parent et les professionnels. Un carré, l’IA, se relie à l’un et à l’autre et forme avec eux un triangle.</desc>
+            <g fill="none" stroke="#16140f" stroke-width="4">
+              <path d="M96 304H424M96 304L260 76M424 304L260 76"/>
+            </g>
+            <circle cx="96" cy="304" r="88" fill="#16140f"/>
+            <circle cx="424" cy="304" r="86" fill="#ffffff" stroke="#16140f" stroke-width="4"/>
+            <rect x="196" y="12" width="128" height="128" fill="#ffd84d" stroke="#16140f" stroke-width="4"/>
+          </svg>
+          <span class="tiers__label tiers__label--machine" aria-hidden="true">L’IA</span>
+          <span class="tiers__label tiers__label--person" aria-hidden="true">Le parent</span>
+          <span class="tiers__label tiers__label--others" aria-hidden="true">Les professionnels<br>sage-femme, pédiatre, PMI</span>
+        </div>
+      </figure>
+      <ul class="findings findings--plain mt-l">
         <li class="finding">
-          <h3 class="finding__title">L’IA fait tiers</h3>
-          <p class="finding__text">Elle renseigne et vérifie comme un instrument, elle écoute, rassure et console comme le ferait un proche. Elle n’ajoute pas une ressource à côté des autres, elle déplace la confiance et redistribue les places.</p>
+          <h3 class="finding__title">Ces parents ne sont pas isolés</h3>
+          <p class="finding__text">Beaucoup sont entourés. Ce qui les retient, c’est ce qu’il en coûte de demander, la honte de ne pas savoir ou la crainte de déranger.</p>
         </li>
         <li class="finding">
-          <h3 class="finding__title">Face à l’enfant, elle interprète et prescrit</h3>
-          <p class="finding__text">La machine prend en charge des opérations qui revenaient au parent. Elle lit les signes de l’enfant, décide de la conduite à tenir et garde la trace de son histoire.</p>
+          <h3 class="finding__title">Le professionnel devient une voix parmi d’autres</h3>
+          <p class="finding__text">Des parents arrivent en consultation avec une réponse déjà formulée. La confiance ne va plus de soi, elle se gagne.</p>
         </li>
         <li class="finding">
-          <h3 class="finding__title">En consultation, l’autorité du professionnel se déplace</h3>
-          <p class="finding__text">Des parents arrivent en consultation avec une réponse déjà formulée. La parole du professionnel devient une voix parmi d’autres. La confiance ne va plus de soi, elle se gagne.</p>
+          <h3 class="finding__title">Une dette relationnelle s’installe</h3>
+          <p class="finding__text">Chaque question confiée à la machine plutôt qu’à quelqu’un épargne un effort et fragilise un peu les liens. Ce risque ne pèse pas sur tous de la même façon.</p>
         </li>
-        <li class="finding">
-          <h3 class="finding__title">Des parents entourés, pour qui demander coûte</h3>
-          <p class="finding__text">Beaucoup de ces parents sont entourés. Ce qui les conduit vers la machine, c’est ce qu’il en coûte de demander, la honte de ne pas savoir ou la crainte de déranger.</p>
-        </li>
-      </ol>
-      <div class="box box--sun mt-m">
-        <h3 class="box__title">Une dette relationnelle s’installe</h3>
-        <p>Chaque question confiée à la machine plutôt qu’à quelqu’un épargne un effort et fragilise un peu les liens. Ce risque ne pèse pas sur tous de la même façon.</p>
-      </div>
-      <p class="note mt-s">La recherche est en cours. Nos analyses valent pour l’instant comme hypothèses, que la suite de l’enquête doit éprouver.</p>
-      <p class="mt-s"><a class="more" href="recherche.html#resultats">Lire les résultats de la première phase <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+      </ul>
+      <p class="note mt-s">Ce sont des hypothèses de travail, que la suite de l’enquête doit éprouver.</p>
+      <p class="mt-s"><a class="more" href="recherche.html">Découvrir la recherche <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
     </div>
-  </div>
-</section>
-
-<section class="section band--warm" aria-labelledby="titre-etapes">
-  <div class="wrap">
-    <p class="eyebrow">Calendrier</p>
-    <h2 class="section__title" id="titre-etapes">Où en est la recherche</h2>
-    <ol class="timeline timeline--row mt-xl">
-      <li class="timeline__step timeline__step--done">
-        <p class="timeline__when">2025-2026 <span class="tag tag--solid">Réalisé</span></p>
-        <h3 class="timeline__title">Le socle</h3>
-        <p class="timeline__text">Un corpus de publications en ligne analysé, de premiers entretiens avec des parents et des professionnels, un premier test d’audit. Un article est à paraître.</p>
-      </li>
-      <li class="timeline__step">
-        <p class="timeline__when">2027</p>
-        <h3 class="timeline__title">Année 1</h3>
-        <p class="timeline__text">Installer les terrains, lancer les entretiens et livrer un premier audit.</p>
-      </li>
-      <li class="timeline__step">
-        <p class="timeline__when">2028</p>
-        <h3 class="timeline__title">Année 2</h3>
-        <p class="timeline__text">Poursuivre les entretiens, construire le questionnaire, réunir les groupes de professionnels et engager l’audit de leurs usages.</p>
-      </li>
-      <li class="timeline__step">
-        <p class="timeline__when">2029</p>
-        <h3 class="timeline__title">Année 3</h3>
-        <p class="timeline__text">Mettre les résultats en discussion avec les parents, éprouver le questionnaire et les repères, puis transformer l’ensemble en outils.</p>
-      </li>
-    </ol>
-    <p class="mt-l"><a class="more" href="recherche.html#calendrier">Voir le calendrier détaillé <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
@@ -326,6 +293,9 @@
 </main>
 
 <footer class="site-footer">
+  <div class="frieze" aria-hidden="true">
+    <span class="tile tile--sun"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-fg" cx="50" cy="50" r="38"/></svg></span><span class="tile tile--ink"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect class="t-fg" x="20" y="20" width="60" height="60"/></svg></span><span class="tile tile--paper"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="t-fg" d="M0 100V16a84 84 0 0 1 84 84z"/></svg></span><span class="tile tile--ink"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-fg" cx="20" cy="20" r="6"/><circle class="t-fg" cx="40" cy="20" r="6"/><circle class="t-fg" cx="60" cy="20" r="6"/><circle class="t-fg" cx="80" cy="20" r="6"/><circle class="t-fg" cx="20" cy="40" r="6"/><circle class="t-fg" cx="40" cy="40" r="6"/><circle class="t-ac" cx="60" cy="40" r="8.5"/><circle class="t-fg" cx="80" cy="40" r="6"/><circle class="t-fg" cx="20" cy="60" r="6"/><circle class="t-fg" cx="40" cy="60" r="6"/><circle class="t-fg" cx="60" cy="60" r="6"/><circle class="t-fg" cx="80" cy="60" r="6"/><circle class="t-fg" cx="20" cy="80" r="6"/><circle class="t-fg" cx="40" cy="80" r="6"/><circle class="t-fg" cx="60" cy="80" r="6"/><circle class="t-fg" cx="80" cy="80" r="6"/></svg></span><span class="tile tile--sun"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="t-fg" d="M45 18a32 32 0 0 0 0 64z"/><path class="t-ac" d="M55 18a32 32 0 0 1 0 64z"/></svg></span><span class="tile tile--ink"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-fg-s" cx="50" cy="50" r="32" stroke-width="12"/></svg></span><span class="tile tile--paper"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="t-fg" d="M0 0h50v50H0zM50 50h50v50H50z"/></svg></span><span class="tile tile--ink"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-ac" cx="45" cy="53" r="28"/><circle class="t-bg" cx="58" cy="42" r="25"/><circle class="t-fg" cx="77" cy="22" r="3"/><circle class="t-fg" cx="85" cy="61" r="2.5"/><circle class="t-fg" cx="68" cy="81" r="3"/></svg></span><span class="tile tile--sun"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="t-fg" d="M18 19h64v8H18zM18 33h50v8H18zM18 47h58v8H18zM18 61h40v8H18z"/><rect class="t-ac" x="18" y="75" width="26" height="8"/></svg></span><span class="tile tile--ink"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="t-fg" cx="50" cy="50" r="38"/><circle class="t-ac" cx="62" cy="61" r="14"/></svg></span><span class="tile tile--paper"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="t-fg" d="M100 0v84A84 84 0 0 1 16 0z"/></svg></span><span class="tile tile--ink"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect class="t-fg" x="27" y="46.5" width="46" height="7"/><circle class="t-fg" cx="27" cy="50" r="17"/><circle class="t-bg" cx="73" cy="50" r="17"/><circle class="t-fg-s" cx="73" cy="50" r="13.5" stroke-width="7"/></svg></span>
+  </div>
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

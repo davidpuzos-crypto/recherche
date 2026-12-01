@@ -52,8 +52,29 @@ python3 -m http.server 8000
 
 L'identité est propre à l'association et ne reprend pas la charte de la société Tisselia.
 
-* Le signe réunit deux cercles et un carré. Les cercles figurent les personnes, le carré la machine. Dans les schémas, le cercle désigne aussi les enquêtes, le carré les audits et le losange la restitution.
+* Le signe réunit deux cercles et un carré. Les cercles figurent les personnes, le carré la machine.
 * Trois couleurs, le blanc du papier, l'encre (`#16140f`) et le jaune (`#ffd84d`).
 * Trois polices libres, hébergées sur le site. Young Serif pour les titres, Schibsted Grotesk pour le texte, Spline Sans Mono pour les repères. Leurs licences (SIL Open Font License) sont dans `assets/fonts`.
 
 Le site ne dépose aucun cookie et n'appelle aucun service tiers.
+
+## Illustrations et photos
+
+Les illustrations sont des mosaïques de tuiles. Chaque tuile est un carré qui porte une figure simple (une lune, un écran, deux cercles reliés, une grille de points). On les trouve dans l'en-tête des pages, à côté des axes de la recherche et dans le galon qui précède le pied de page.
+
+Une tuile peut porter une photo à la place d'une figure. Il suffit de remplacer une tuile d'une mosaïque par ce bloc. La photo est recadrée en carré et passée en noir et blanc.
+
+```html
+<span class="tile tile--photo"><img src="assets/img/nom-de-la-photo.jpg" alt="Ce que montre la photo"></span>
+```
+
+Pour une photo dans le texte, avec sa légende.
+
+```html
+<figure class="photo">
+  <span class="photo__frame"><img src="assets/img/nom-de-la-photo.jpg" alt="Ce que montre la photo"></span>
+  <figcaption>Légende et crédit de la photo.</figcaption>
+</figure>
+```
+
+Les photos se rangent dans `assets/img`. Une largeur de 1 600 pixels suffit.
