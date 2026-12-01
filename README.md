@@ -2,7 +2,7 @@
 
 Site de Tisselia Social Lab, association loi 1901 qui conduit des recherches sur l'intelligence artificielle et les relations de soin et d'accompagnement. Il présente l'association et sa recherche principale, « Parentalité et intelligence artificielle ».
 
-Le site est fait de pages HTML simples. Il n'a ni outil de construction ni dépendance, et se publie tel quel avec GitHub Pages.
+Le site est fait de pages HTML simples, publiées telles quelles par GitHub Pages. Ces pages sont assemblées par un petit script à partir des sources du dossier `outils`. Le script ne demande que Node.js, sans aucune dépendance à installer.
 
 ## Les pages
 
@@ -10,7 +10,7 @@ Le site est fait de pages HTML simples. Il n'a ni outil de construction ni dépe
 | --- | --- |
 | `index.html` | Accueil |
 | `recherche.html` | La recherche « Parentalité et intelligence artificielle » |
-| `association.html` | L'association, l'équipe, la gouvernance, l'indépendance |
+| `association.html` | L'association, l'équipe, les chantiers en cours, l'indépendance |
 | `publications.html` | Publications et reprises dans la presse |
 | `contact.html` | Devenir partenaire, nous écrire |
 | `mentions-legales.html` | Mentions légales et données personnelles |
@@ -18,12 +18,13 @@ Le site est fait de pages HTML simples. Il n'a ni outil de construction ni dépe
 
 Le dossier `assets` contient la feuille de style (`css/site.css`), le script (`js/site.js`), les polices (`fonts`) et les images (`img`).
 
-## Avant la mise en ligne
+## Ce qu'il reste à compléter
 
-1. Compléter les passages marqués « à compléter ». Ils sont encadrés en pointillé dans les pages et repérables dans le code par l'attribut `data-todo`. Il en reste deux, la direction de la publication (`mentions-legales.html`) et la composition du bureau et du conseil d'administration (`association.html`).
-2. Vérifier que la boîte `contact@tisselia.fr` existe. Sinon, remplacer cette adresse dans toutes les pages.
-3. Relire les textes. Ils reprennent le dossier de présentation de la recherche, qui était une version de travail.
-4. Vérifier que les engagements affichés sont exacts, en particulier la publication des résultats en accès libre et la séparation des comptes avec la société Tisselia.
+1. Après le 17 décembre, présenter la gouvernance sur la page de l'association (composition du bureau et du conseil d'administration). Rien n'en est dit pour l'instant.
+2. Au même moment, indiquer dans les mentions légales le nom de la personne qui dirige la publication. La loi demande ce nom. La page dit pour l'instant que la direction de la publication est assurée par la présidence de l'association.
+3. Mettre à jour la page de l'association quand un chantier avance (comité scientifique, partenariats, programme, publications).
+4. Vérifier que la boîte `contact@tisselia.fr` existe. Sinon, remplacer cette adresse dans les sources.
+5. Vérifier que les engagements affichés sont exacts, en particulier la publication des résultats en accès libre et la séparation des comptes avec la société Tisselia.
 
 ## Publication
 
@@ -46,7 +47,7 @@ Ce qui est en place dans chaque page :
 * des données structurées (schema.org) qui décrivent l'association, son adresse, ses numéros SIREN et RNA, ses fondateurs, le site et le projet de recherche ;
 * un plan du site (`sitemap.xml`), un fichier `robots.txt`, des icônes pour les onglets, les téléphones et les résultats de recherche.
 
-Ce qu'il reste à faire une fois le site en ligne :
+Ce qu'il reste à faire :
 
 1. Déclarer le site dans la Google Search Console (propriété de type « Domaine », validée par un enregistrement DNS), puis y soumettre `https://tisselia.fr/sitemap.xml`. Faire de même dans Bing Webmaster Tools, qui alimente aussi d'autres moteurs.
 2. Sur tisselia.com, remplacer la page `/laboratoire/` par une redirection permanente (301) vers `https://tisselia.fr/`. L'accueil du nouveau site reprend le texte de cette page. Sans redirection, les moteurs verraient deux fois le même contenu et garderaient l'ancienne page.
@@ -54,25 +55,48 @@ Ce qu'il reste à faire une fois le site en ligne :
 4. Avant de partager une page sur LinkedIn, passer son adresse dans l'outil Post Inspector de LinkedIn. Il affiche l'aperçu et force sa mise à jour quand l'image ou le titre ont changé.
 5. Mettre à jour le site déclaré au répertoire national des associations, qui indique encore tisselia.com.
 
-Quand une page change, mettre à jour sa date dans `sitemap.xml` (balise `lastmod`).
+## Modifier le site
 
-## Voir le site sur son ordinateur
+Les fichiers `.html` de la racine et `sitemap.xml` sont produits par le script. Il ne faut pas les modifier à la main, car la prochaine construction effacerait le changement. On modifie les sources, puis on reconstruit.
 
-Depuis le dossier du dépôt, lancer la commande suivante puis ouvrir `http://localhost:8000`.
+| Source | Rôle |
+| --- | --- |
+| `outils/pages/` | Le contenu de chaque page, précédé de son titre et de sa description |
+| `outils/gabarit.html` | Ce qui est commun à toutes les pages : en-tête, menu, pied de page |
+| `outils/tuiles.mjs` | Les illustrations : tuiles, murs de tuiles, grilles de points, galon |
+| `outils/build.mjs` | Le script qui assemble le tout |
+| `assets/css/site.css` | La mise en forme et les animations |
+| `assets/js/site.js` | Le menu, les boutons de copie, le déclenchement des animations |
+
+Pour reconstruire les pages, depuis la racine du dépôt :
+
+```bash
+node outils/build.mjs
+```
+
+Pour voir le résultat sur son ordinateur, lancer la commande suivante puis ouvrir `http://localhost:8000`.
 
 ```bash
 python3 -m http.server 8000
 ```
 
-## Modifier le site
+Le script s'occupe de la typographie française. Dans les sources, on écrit le texte normalement, avec une apostrophe droite et une espace simple avant les deux-points, le point d'interrogation, le point-virgule et le signe %. Il met aussi à jour la date des pages dans `sitemap.xml`.
 
-* L'en-tête et le pied de page sont répétés dans chaque page. Un changement de menu doit être reporté dans les sept fichiers.
-* Les textes suivent la typographie française. Les espaces insécables sont écrites `&nbsp;` (avant les deux-points, dans les guillemets, avant le signe %) et `&#8239;` (avant le point d'interrogation, le point d'exclamation et le point-virgule).
-* Le titre et la description d'une page figurent plusieurs fois dans son en-tête (balises `title`, `description`, `og:` et `twitter:`, données structurées). Les modifier partout à la fois.
+Les sources emploient quelques raccourcis entre doubles accolades.
+
+| Raccourci | Ce qu'il produit |
+| --- | --- |
+| `{{icon:arrow}}` | Une icône. Existent aussi `out`, `mail` et `copy` |
+| `{{tuile:nuit:ink}}` | Une tuile, par son nom et sa couleur |
+| `{{mur:accueil}}` | Le mur de tuiles d'un en-tête de page |
+| `{{gaufre:65}}` | Une grille de cent points, dont 65 allumés |
+| `{{mots:Titre de la page}}` | Un titre dont les mots arrivent l'un après l'autre |
+| `{{photo:assets/img/nom.jpg\|Ce que montre la photo}}` | Une tuile qui porte une photo |
+| `{{url}}` | L'adresse complète de la page |
 
 ### Ajouter une publication
 
-Dans `publications.html`, ajouter un bloc dans une liste `<ul class="pubs">`. Pour une première publication scientifique, créer une section sur le modèle de « Dans la presse ».
+Dans `outils/pages/publications.html`, ajouter un bloc dans une liste `<ul class="pubs">`. Pour une première publication scientifique, créer une section sur le modèle de « Dans la presse ».
 
 ```html
 <li class="pub">
@@ -84,6 +108,18 @@ Dans `publications.html`, ajouter un bloc dans une liste `<ul class="pubs">`. Po
 </li>
 ```
 
+### Faire avancer un chantier
+
+La page de l'association liste les chantiers en cours. Chacun est un bloc de `outils/pages/association.html`. Le point qui bat signale ce qui est en cours. Quand un chantier est terminé, retirer `status--live` et changer le libellé.
+
+```html
+<li class="work">
+  <p class="work__status"><span class="status status--live"><span class="status__dot"></span>En cours de constitution</span></p>
+  <h3 class="work__title">Le comité scientifique</h3>
+  <p class="work__text">Texte du chantier.</p>
+</li>
+```
+
 ## Identité visuelle
 
 L'identité est propre à l'association et ne reprend pas la charte de la société Tisselia.
@@ -92,7 +128,7 @@ L'identité est propre à l'association et ne reprend pas la charte de la socié
 * Trois couleurs, le blanc du papier, l'encre (`#16140f`) et le jaune (`#ffd84d`).
 * Trois polices libres, hébergées sur le site. Young Serif pour les titres, Schibsted Grotesk pour le texte, Spline Sans Mono pour les repères. Leurs licences (SIL Open Font License) sont dans `assets/fonts`.
 
-Le site ne dépose aucun cookie et n'appelle aucun service tiers.
+Le site ne dépose aucun cookie et n'appelle aucun service tiers. Il retient seulement, dans le navigateur du visiteur, son choix de mettre les animations en pause.
 
 ### Les fichiers du logo
 
@@ -106,15 +142,29 @@ Ils sont dans `assets/img`. Les lettres y sont vectorisées, les fichiers s'util
 | `signe.svg` | Le signe seul |
 | `icone-512.png` | Le signe sur fond jaune, pour une photo de profil |
 
-## Illustrations et photos
+## Illustrations
 
-Les illustrations sont des mosaïques de tuiles. Chaque tuile est un carré qui porte une figure simple (une lune, un écran, deux cercles reliés, une grille de points). On les trouve dans l'en-tête des pages, à côté des axes de la recherche et dans le galon qui précède le pied de page.
+Les illustrations sont faites de tuiles. Chaque tuile est un carré qui porte une figure simple, dessinée dans `outils/tuiles.mjs`.
 
-Une tuile peut porter une photo à la place d'une figure. Il suffit de remplacer une tuile d'une mosaïque par ce bloc. La photo est recadrée en carré et passée en noir et blanc.
+* Les figures : `parent`, `machine`, `relation`, `tiers`, `nuit`, `voix`, `ondes`, `texte`, `points`, `regard`, `etapes`, `partenariat`, `enveloppe`, `guillemets`, `horloge`, `bulles`, `cercle`, `anneau`, `carre`, `quart`, `quartbis`, `demi`, `damier`.
+* Les couleurs : `ink` (fond sombre), `paper` (fond blanc), `sun` (fond jaune), `pale` (fond jaune pâle).
 
-```html
-<span class="tile tile--photo"><img src="assets/img/nom-de-la-photo.jpg" alt="Ce que montre la photo"></span>
-```
+Chaque en-tête de page porte un mur de tuiles. Ses tuiles ont deux faces, données par paires dans `outils/tuiles.mjs`. Le mur de l'accueil s'ouvre sur une scène plus grande, une question et la réponse qui s'écrit. Le galon qui défile au-dessus du pied de page est décrit dans `outils/gabarit.html`.
+
+## Animations
+
+Tout ce qui bouge est réglé dans la partie « Mouvement » de `assets/css/site.css`.
+
+* Rien ne bouge sans la classe `motion`, posée sur la page par un court script placé dans son en-tête. Sans JavaScript, le site est complet et immobile.
+* Si le visiteur a demandé à son appareil de réduire les animations, le site reste immobile.
+* Un bouton placé près du mur de tuiles, repris dans le pied de page, met les animations en pause et les relance. Le choix est retenu d'une page à l'autre.
+* Les animations hors de l'écran sont mises en pause, pour ménager les téléphones.
+
+Ce qui s'anime : le mur de tuiles (les figures vivent, une tuile se retourne de temps à autre ou au passage de la souris), les titres, les blocs qui se posent au fil du défilement, l'heure et les grilles de points de la section « De jour comme de nuit », le schéma du tiers qui suit la lecture des trois constats, la frise du calendrier, le galon du pied de page et le passage d'une page à l'autre.
+
+## Photos
+
+Une tuile peut porter une photo à la place d'une figure. Dans la source d'une page, remplacer un raccourci `{{tuile:…}}` par un raccourci `{{photo:…}}`. La photo est recadrée en carré et passée en noir et blanc.
 
 Pour une photo dans le texte, avec sa légende.
 

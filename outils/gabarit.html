@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="author" content="Tisselia Social Lab">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="{{robots}}">{{social}}
+<meta name="theme-color" content="#ffd84d">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(d){var m=null;try{m=localStorage.getItem('mouvement')}catch(e){}var ok=m?m==='oui':!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);d.className+=' js'+(ok?' motion':'')})(document.documentElement);</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>{{jsonld}}
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">
+      {{mark}}
+      <span class="brand__text">
+        <span class="brand__name">Tisselia Social Lab</span>
+        <span class="brand__tag">Association de recherche</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="recherche.html"{{cur:recherche}}>La recherche</a></li>
+        <li><a class="nav__link" href="association.html"{{cur:association}}>L’association</a></li>
+        <li><a class="nav__link" href="publications.html"{{cur:publications}}>Publications</a></li>
+        <li><a class="btn btn--small" href="contact.html"{{cur:contact}}>Nous écrire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+{{content}}
+</main>
+
+<footer class="site-footer">
+  {{galon:cercle:sun,carre:ink,quart:paper,points:ink,voix:sun,anneau:ink,damier:paper,nuit:ink,texte:sun,parent:ink,quartbis:paper,relation:ink}}
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="index.html">
+          {{mark:inverse}}
+          <span class="brand__text">
+            <span class="brand__name">Tisselia Social Lab</span>
+            <span class="brand__tag">Association de recherche</span>
+          </span>
+        </a>
+        <p class="site-footer__about">Nous conduisons des recherches indépendantes sur l’intelligence artificielle et les relations de soin et d’accompagnement. Leurs résultats sont publiés en accès libre.</p>
+      </div>
+      <nav aria-label="Pied de page">
+        <h2 class="site-footer__title">Le site</h2>
+        <ul class="site-footer__list">
+          <li><a href="recherche.html">La recherche</a></li>
+          <li><a href="association.html">L’association</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="contact.html">Devenir partenaire</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="site-footer__title">Nous écrire</h2>
+        <ul class="site-footer__list">
+          <li><a href="mailto:contact@tisselia.fr">contact@tisselia.fr</a></li>
+          <li>11 bis rue de Moscou<br>75008 Paris</li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>Tisselia Social Lab, association loi 1901 à but non lucratif.</p>
+      <ul>
+        <li><button class="linklike" type="button" data-motion-toggle data-state="on" hidden><span data-motion-label>Mettre les animations en pause</span></button></li>
+        <li><a href="association.html#independance">Indépendance et financement</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
