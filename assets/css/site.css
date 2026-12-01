@@ -98,8 +98,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-behavior: smooth;
   scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.is-ready {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -203,6 +208,11 @@ cite {
   font-style: italic;
 }
 
+sup {
+  font-size: 0.68em;
+  line-height: 0;
+}
+
 mark {
   background: var(--sun);
   color: var(--ink);
@@ -268,7 +278,8 @@ mark {
   width: 100%;
   max-width: calc(var(--maxw) + 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 .band--sun {
@@ -1059,6 +1070,7 @@ mark {
 }
 
 .night__text {
+  margin-top: 1rem;
   max-width: 30rem;
   font-size: var(--text-l);
   line-height: 1.4;
@@ -1515,6 +1527,10 @@ mark {
   background: var(--sun);
 }
 
+.contact-card .eyebrow {
+  margin: 0;
+}
+
 .contact-card__address {
   font-family: var(--font-display);
   font-size: clamp(1.45rem, 1rem + 2.2vw, 2.4rem);
@@ -1663,11 +1679,6 @@ mark {
   .toc__list {
     margin: 0 1.1rem 1rem;
   }
-}
-
-.doc__body > section,
-.doc__sub {
-  scroll-margin-top: 1.5rem;
 }
 
 .doc__body > section {
@@ -2231,7 +2242,69 @@ mark {
 }
 
 /* --------------------------------------------------------------------------
-   11. Pied de page
+   11. Variantes et réglages ponctuels
+   -------------------------------------------------------------------------- */
+
+.cards.cards--stack {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.cards.cards--tight {
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.people.people--stack {
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.cols.cols--tight {
+  gap: 2.5rem;
+}
+
+.center-y {
+  align-self: center;
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.measure-s {
+  max-width: 32rem;
+}
+
+.measure-m {
+  max-width: 38rem;
+}
+
+.measure-l {
+  max-width: 46rem;
+}
+
+.mt-xs {
+  margin-top: 0.6rem;
+}
+
+.mt-s {
+  margin-top: 1.5rem;
+}
+
+.mt-m {
+  margin-top: 2.1rem;
+}
+
+.mt-l {
+  margin-top: 2.75rem;
+}
+
+.mt-xl {
+  margin-top: 3.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. Pied de page
    -------------------------------------------------------------------------- */
 
 .site-footer {
@@ -2308,7 +2381,7 @@ mark {
 }
 
 /* --------------------------------------------------------------------------
-   12. Impression : le texte seul, noir sur blanc
+   13. Impression : le texte seul, noir sur blanc
    -------------------------------------------------------------------------- */
 
 @media print {

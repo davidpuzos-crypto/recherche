@@ -20,7 +20,7 @@ Le dossier `assets` contient la feuille de style (`css/site.css`), le script (`j
 
 ## Avant la mise en ligne
 
-1. Compléter les passages marqués « à compléter ». Ils sont encadrés en pointillé dans les pages et repérables dans le code par l'attribut `data-todo`. Ils concernent le siège, le numéro RNA, le SIREN et la direction de la publication (`mentions-legales.html`), ainsi que la composition du bureau et du conseil d'administration (`association.html`).
+1. Compléter les passages marqués « à compléter ». Ils sont encadrés en pointillé dans les pages et repérables dans le code par l'attribut `data-todo`. Il en reste deux, la direction de la publication (`mentions-legales.html`) et la composition du bureau et du conseil d'administration (`association.html`).
 2. Vérifier que la boîte `contact@tisselia.fr` existe. Sinon, remplacer cette adresse dans toutes les pages.
 3. Relire les textes. Ils reprennent le dossier de présentation de la recherche, qui était une version de travail.
 4. Vérifier que les engagements affichés sont exacts, en particulier la publication des résultats en accès libre et la séparation des comptes avec la société Tisselia.

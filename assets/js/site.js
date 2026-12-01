@@ -5,6 +5,11 @@
 
   var doc = document;
 
+  /* Défilement doux, activé une fois la page chargée pour ne pas ralentir l'arrivée sur une ancre */
+  window.addEventListener('load', function () {
+    doc.documentElement.classList.add('is-ready');
+  });
+
   /* Menu sur petit écran */
   var toggle = doc.querySelector('.nav-toggle');
   var nav = doc.getElementById('menu');
@@ -48,9 +53,21 @@
       })
       .filter(Boolean);
 
+    /* Sur petit écran, le sommaire se replie avant d'aller à la section choisie */
     toc.addEventListener('click', function (event) {
-      if (event.target.closest('a') && !wide.matches) {
-        toc.open = false;
+      var link = event.target.closest('a[href^="#"]');
+      if (!link || wide.matches) {
+        return;
+      }
+      var target = doc.getElementById(link.getAttribute('href').slice(1));
+      if (!target) {
+        return;
+      }
+      event.preventDefault();
+      toc.open = false;
+      target.scrollIntoView();
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, '', '#' + target.id);
       }
     });
 
