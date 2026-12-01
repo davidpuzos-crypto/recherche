@@ -25,14 +25,16 @@ Le dossier `assets` contient la feuille de style (`css/site.css`), le script (`j
 3. Relire les textes. Ils reprennent le dossier de présentation de la recherche, qui était une version de travail.
 4. Vérifier que les engagements affichés sont exacts, en particulier la publication des résultats en accès libre et la séparation des comptes avec la société Tisselia.
 
-## Publier avec GitHub Pages
+## Publication
 
-1. Fusionner la branche de travail dans `main`.
-2. Dans les réglages du dépôt, rubrique Pages, choisir « Deploy from a branch », la branche `main` et le dossier racine.
-3. Retirer le domaine `www.tisselia.fr` des réglages Pages de l'ancien dépôt, puis l'indiquer ici dans le champ « Custom domain ». GitHub crée alors le fichier `CNAME`.
-4. Cocher « Enforce HTTPS » une fois le certificat délivré.
+Le site est publié par GitHub Pages depuis la branche `main` (dossier racine), à l'adresse `https://tisselia.fr/`. L'adresse `www.tisselia.fr` redirige vers elle.
 
-Les adresses canoniques, le plan du site (`sitemap.xml`) et les images de partage supposent que le site est servi à l'adresse `https://www.tisselia.fr/`.
+* Le domaine est réglé dans le dépôt, rubrique Settings > Pages, champ « Custom domain » (`tisselia.fr`). GitHub le garde dans le fichier `CNAME` : ne pas le supprimer.
+* Chez OVH, la zone DNS de tisselia.fr porte quatre enregistrements A vers GitHub (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) et un CNAME `www` vers `davidpuzos-crypto.github.io.`. Les lignes MX et SPF servent aux e-mails et ne doivent pas être modifiées.
+* Cocher « Enforce HTTPS » dans Settings > Pages dès que GitHub a délivré le certificat.
+* Vérifier le domaine dans les réglages du compte GitHub (Settings > Pages > Add a domain) et garder ensuite la ligne TXT `_github-pages-challenge-davidpuzos-crypto` dans la zone OVH. Cela empêche un autre compte GitHub d'utiliser le domaine si le site était un jour désactivé.
+
+Toute modification fusionnée dans `main` est en ligne une à deux minutes plus tard. Les adresses canoniques, le plan du site (`sitemap.xml`) et les images de partage supposent que le site est servi à l'adresse `https://tisselia.fr/`.
 
 ## Référencement et partage
 
@@ -46,8 +48,8 @@ Ce qui est en place dans chaque page :
 
 Ce qu'il reste à faire une fois le site en ligne :
 
-1. Déclarer le site dans la Google Search Console (propriété de type « Domaine », validée par un enregistrement DNS), puis y soumettre `https://www.tisselia.fr/sitemap.xml`. Faire de même dans Bing Webmaster Tools, qui alimente aussi d'autres moteurs.
-2. Sur tisselia.com, remplacer la page `/laboratoire/` par une redirection permanente (301) vers `https://www.tisselia.fr/`. L'accueil du nouveau site reprend le texte de cette page. Sans redirection, les moteurs verraient deux fois le même contenu et garderaient l'ancienne page.
+1. Déclarer le site dans la Google Search Console (propriété de type « Domaine », validée par un enregistrement DNS), puis y soumettre `https://tisselia.fr/sitemap.xml`. Faire de même dans Bing Webmaster Tools, qui alimente aussi d'autres moteurs.
+2. Sur tisselia.com, remplacer la page `/laboratoire/` par une redirection permanente (301) vers `https://tisselia.fr/`. L'accueil du nouveau site reprend le texte de cette page. Sans redirection, les moteurs verraient deux fois le même contenu et garderaient l'ancienne page.
 3. Ajouter sur tisselia.com un lien vers tisselia.fr. Un lien depuis un site déjà connu est le moyen le plus rapide de faire découvrir le nouveau.
 4. Avant de partager une page sur LinkedIn, passer son adresse dans l'outil Post Inspector de LinkedIn. Il affiche l'aperçu et force sa mise à jour quand l'image ou le titre ont changé.
 5. Mettre à jour le site déclaré au répertoire national des associations, qui indique encore tisselia.com.
