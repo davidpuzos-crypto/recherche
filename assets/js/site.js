@@ -217,7 +217,8 @@
     '.statement',
     '.timeline',
     '.night__head',
-    '.contact-card'
+    '.contact-card',
+    '.dossier > *'
   ].join(',');
 
   var revealObserver = new IntersectionObserver(

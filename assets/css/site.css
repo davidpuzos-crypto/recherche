@@ -435,6 +435,10 @@ mark {
   color: var(--on-ink-2);
 }
 
+.band--sun .meta {
+  color: var(--ink-2);
+}
+
 /* --------------------------------------------------------------------------
    5. Boutons et liens fléchés
    -------------------------------------------------------------------------- */
@@ -1955,6 +1959,120 @@ mark {
 
 .page-head__status {
   margin-top: 1.5rem;
+}
+
+/* Le projet associatif : sa couverture, posée en biais sur deux feuilles, comme sur une table */
+.dossier {
+  display: grid;
+  gap: var(--space-block) clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.dossier > * {
+  min-width: 0;
+}
+
+@media (min-width: 52rem) {
+  .dossier {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.dossier__cover {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: min(100%, 62vw, 21rem);
+  margin: 1rem auto;
+}
+
+.dossier__cover img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotate(-3deg);
+  transition: transform 0.6s var(--ease);
+}
+
+.dossier__cover::before,
+.dossier__cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: transform 0.6s var(--ease);
+}
+
+.dossier__cover::before {
+  background: var(--on-ink-2);
+  transform: rotate(7deg) translate(0.45rem, 0.2rem);
+}
+
+.dossier__cover::after {
+  background: var(--on-ink);
+  transform: rotate(2.5deg);
+}
+
+.motion .dossier__cover:hover img {
+  transform: rotate(0deg) translateY(-0.45rem);
+}
+
+.motion .dossier__cover:hover::before {
+  transform: rotate(10deg) translate(0.9rem, 0.3rem);
+}
+
+.motion .dossier__cover:hover::after {
+  transform: rotate(4.5deg) translate(0.35rem, 0);
+}
+
+.dossier__sub {
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem);
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.band--ink .dossier__sub {
+  color: var(--sun);
+}
+
+.dossier .actions,
+.page-head__actions {
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.page-head__sub {
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.15rem + 1.4vw, 2.3rem);
+  font-variant-numeric: lining-nums;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.page-head__actions {
+  margin-top: 1.75rem;
+}
+
+.statement--then {
+  margin-top: 1rem;
+  color: var(--ink-2);
+}
+
+/* L'icône de téléchargement descend d'un cran au survol */
+.btn .icon--down,
+.more .icon--down {
+  transition: transform 0.15s ease;
+}
+
+.btn:hover .icon--down,
+.more:hover .icon--down {
+  transform: translateY(0.15em);
 }
 
 /* Mentions légales */
@@ -3664,6 +3782,7 @@ mark {
   .onpage,
   .share,
   .frieze,
+  .dossier__cover,
   .site-footer__grid > :not(:first-child) {
     display: none !important;
   }
