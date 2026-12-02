@@ -90,7 +90,7 @@ const personRefs = [{ '@id': people.alyse['@id'] }, { '@id': people.david['@id']
 const orgFull = {
   '@type': ['NGO', 'ResearchOrganization'], '@id': ORG, name: 'Tisselia Social Lab', legalName: 'TISSELIA SOCIAL LAB',
   description: 'Association loi 1901 qui conduit des recherches indépendantes sur l’intelligence artificielle et les relations de soin et d’accompagnement.',
-  url: SITE, email: 'davidpuzos@tisselia.org', foundingDate: '2025-09-23',
+  url: SITE, email: 'contact@tisselia.fr', foundingDate: '2025-09-23',
   logo: { '@type': 'ImageObject', url: SITE + 'assets/img/icone-512.png', width: 512, height: 512 },
   image: SITE + 'assets/img/partage.png',
   address: { '@type': 'PostalAddress', streetAddress: '11 bis rue de Moscou', postalCode: '75008', addressLocality: 'Paris', addressCountry: 'FR' },

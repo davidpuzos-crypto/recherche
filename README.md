@@ -23,7 +23,7 @@ Le dossier `assets` contient la feuille de style (`css/site.css`), le script (`j
 1. Après le 17 décembre, présenter la gouvernance sur la page d'accueil, qui présente l'association (composition du bureau et du conseil d'administration). Rien n'en est dit pour l'instant.
 2. Au même moment, indiquer dans les mentions légales le nom de la personne qui dirige la publication. La loi demande ce nom. La page dit pour l'instant que la direction de la publication est assurée par la présidence de l'association.
 3. Mettre à jour l’accueil quand un chantier avance (comité scientifique, partenariats, programme, publications).
-4. L'adresse affichée sur le site est `davidpuzos@tisselia.org`. Le projet associatif (PDF) indique encore `contact@tisselia.fr` : créer chez OVH une redirection de cette adresse vers `davidpuzos@tisselia.org`, pour que les messages envoyés à l'ancienne adresse arrivent.
+4. L'adresse affichée sur le site, comme dans le projet associatif (PDF), est `contact@tisselia.fr`. Chez OVH, c'est une redirection (Web Cloud, Emails, MX Plan, tisselia.fr, Emails, Gestion des redirections) vers `davidpuzos@tisselia.org`, sans copie locale. Si la boîte de destination change, modifier cette redirection chez OVH : le site n'a pas à changer.
 5. Vérifier que les engagements affichés sont exacts, en particulier la publication des résultats en accès libre et la séparation des comptes avec la société Tisselia.
 
 ## Publication
@@ -41,8 +41,8 @@ Toute modification fusionnée dans `main` est en ligne une à deux minutes plus 
 
 Le domaine `tisselia.org` est enregistré chez Squarespace (l'ancien Google Domains), pas chez OVH. Il arrive à échéance le 11 mars 2027 : vérifier que le renouvellement automatique est activé.
 
-* Sa messagerie est Google Workspace. C'est elle qui reçoit les messages adressés à `davidpuzos@tisselia.org`.
-* Son adresse web renvoie vers un site Google Sites. Pour qu'il mène au site de l'association, modifier la règle de redirection dans le tableau de bord des domaines de Squarespace (Website, puis Domain Forwarding Rules) et lui donner pour destination `tisselia.fr`, en redirection permanente (301).
+* Sa messagerie est Google Workspace. C'est elle qui reçoit, via la redirection de `contact@tisselia.fr`, les messages écrits à l'association.
+* Son adresse web renvoie vers un site Google Sites. Il a été réglé le 2 décembre 2026 pour mener au site de l'association : dans le tableau de bord des domaines de Squarespace, la règle de redirection (rubrique Site web) a pour destination `tisselia.fr`, en redirection permanente (301), sans conserver les chemins. Squarespace annonce jusqu'à 48 heures pour que le changement soit visible partout.
 
 ## Référencement et partage
 
