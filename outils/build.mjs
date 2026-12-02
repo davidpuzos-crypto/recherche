@@ -115,6 +115,18 @@ const project = {
   },
 };
 
+// Les textes parus, décrits aux moteurs de recherche sur la page des publications.
+const VLH = 'https://verslehaut.org/wp-content/uploads/2026/12/Grandir-a-lere-de-lIA.pdf';
+const writings = [{
+  '@type': 'Article', '@id': SITE + 'publications.html#relation-educative',
+  headline: 'Ce que l’IA fait à la relation éducative', author: personRefs,
+  datePublished: '2026-11', inLanguage: 'fr-FR', pagination: '78-80', url: VLH + '#page=78',
+  isPartOf: {
+    '@type': 'Report', name: 'Grandir à l’ère de l’IA. Quelles perspectives pour notre projet éducatif ?',
+    datePublished: '2026-11', url: VLH, publisher: { '@type': 'Organization', name: 'VersLeHaut', url: 'https://verslehaut.org/' },
+  },
+}];
+
 function jsonld(meta, url) {
   if (meta.noindex) return '';
   const kind = { home: 'WebPage', research: 'WebPage', about: 'AboutPage', publications: 'CollectionPage', contact: 'ContactPage' }[meta.type] || 'WebPage';
@@ -127,6 +139,7 @@ function jsonld(meta, url) {
   const graph = [meta.type === 'home' || meta.type === 'about' ? orgFull : orgShort, website, page];
   if (meta.type === 'home' || meta.type === 'about') graph.push(people.alyse, people.david);
   if (meta.type === 'research') graph.push(project, people.alyse, people.david);
+  if (meta.type === 'publications') graph.push(...writings, people.alyse, people.david);
   if (meta.type !== 'home') {
     page.breadcrumb = { '@id': url + '#fil' };
     graph.push({ '@type': 'BreadcrumbList', '@id': url + '#fil', itemListElement: [

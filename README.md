@@ -105,7 +105,7 @@ Les sources emploient quelques raccourcis entre doubles accolades.
 
 ### Ajouter une publication
 
-Dans `outils/pages/publications.html`, ajouter un bloc dans une liste `<ul class="pubs">`. Pour une première publication scientifique, créer une section sur le modèle de « Dans la presse ».
+Dans `outils/pages/publications.html`, ajouter un bloc dans une liste `<ul class="pubs">` : les textes parus vont dans la section « À lire dès maintenant », et les reprises dans la presse dans « Dans la presse ». Un résumé se place dans un bloc `<div class="pub__abstract">`, sur le modèle du texte paru chez VersLeHaut. Pour qu'un texte soit aussi décrit aux moteurs de recherche, l'ajouter à la liste `writings` de `outils/build.mjs`. Penser enfin à mettre à jour le chantier « Les premières publications » de l'accueil.
 
 ```html
 <li class="pub">
