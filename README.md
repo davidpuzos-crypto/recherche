@@ -131,7 +131,7 @@ L'accueil liste les chantiers en cours. Chacun est un bloc de `outils/pages/inde
 
 ## Le projet associatif
 
-Le projet associatif, *Le village et la machine*, est le fichier `assets/docs/le-village-et-la-machine-projet-associatif.pdf`. Il se télécharge depuis l'accueil (section « Notre projet associatif »), la page de recherche, la page des publications et la page de contact. Le plan du site le signale aux moteurs de recherche.
+Le projet associatif, *Le village et la machine*, est le fichier `assets/docs/le-village-et-la-machine-projet-associatif.pdf`. Il se télécharge depuis l'accueil (section « Notre projet associatif »), la page des publications et la page de contact. Le plan du site le signale aux moteurs de recherche.
 
 Pour publier une nouvelle version :
 

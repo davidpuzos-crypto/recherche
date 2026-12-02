@@ -2051,8 +2051,7 @@ mark {
   color: var(--sun);
 }
 
-.dossier .actions,
-.page-head__actions {
+.dossier .actions {
   align-items: center;
   gap: 1rem 1.75rem;
 }
@@ -2064,10 +2063,6 @@ mark {
   font-variant-numeric: lining-nums;
   line-height: 1.12;
   text-wrap: balance;
-}
-
-.page-head__actions {
-  margin-top: 1.75rem;
 }
 
 .statement--then {
