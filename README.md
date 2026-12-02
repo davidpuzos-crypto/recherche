@@ -1,6 +1,6 @@
 # Site de Tisselia Social Lab
 
-Site de Tisselia Social Lab, association loi 1901 qui conduit des recherches sur l'intelligence artificielle et les relations de soin et d'accompagnement. Il présente l'association et sa recherche principale, « Parentalité et intelligence artificielle ».
+Site de Tisselia Social Lab, association loi 1901 qui conduit des recherches sur l'intelligence artificielle et les relations de soin et d'accompagnement. Il présente l’association et sa recherche principale, « Le village et la machine ».
 
 Le site est fait de pages HTML simples, publiées telles quelles par GitHub Pages. Ces pages sont assemblées par un petit script à partir des sources du dossier `outils`. Le script ne demande que Node.js, sans aucune dépendance à installer.
 
@@ -8,22 +8,22 @@ Le site est fait de pages HTML simples, publiées telles quelles par GitHub Page
 
 | Fichier | Contenu |
 | --- | --- |
-| `index.html` | Accueil |
-| `recherche.html` | La recherche « Parentalité et intelligence artificielle » |
-| `association.html` | L'association, l'équipe, les chantiers en cours, l'indépendance |
+| `index.html` | Accueil : l'association, son objet, son projet associatif, ses terrains, sa méthode, son équipe, ses chantiers, la vision commune avec la société Tisselia |
+| `recherche.html` | La recherche *Le village et la machine* : contexte, premiers résultats, question, axes, restitution, calendrier, éthique |
 | `publications.html` | Publications et reprises dans la presse |
 | `contact.html` | Devenir partenaire, nous écrire |
 | `mentions-legales.html` | Mentions légales et données personnelles |
+| `association.html` | Ancienne adresse de la page de l'association : renvoie vers l'accueil, en gardant la section demandée |
 | `404.html` | Page affichée quand une adresse n'existe pas |
 
 Le dossier `assets` contient la feuille de style (`css/site.css`), le script (`js/site.js`), les polices (`fonts`), les images (`img`) et le projet associatif (`docs`).
 
 ## Ce qu'il reste à compléter
 
-1. Après le 17 décembre, présenter la gouvernance sur la page de l'association (composition du bureau et du conseil d'administration). Rien n'en est dit pour l'instant.
+1. Après le 17 décembre, présenter la gouvernance sur la page d'accueil, qui présente l'association (composition du bureau et du conseil d'administration). Rien n'en est dit pour l'instant.
 2. Au même moment, indiquer dans les mentions légales le nom de la personne qui dirige la publication. La loi demande ce nom. La page dit pour l'instant que la direction de la publication est assurée par la présidence de l'association.
-3. Mettre à jour la page de l'association quand un chantier avance (comité scientifique, partenariats, programme, publications).
-4. Vérifier que la boîte `contact@tisselia.fr` existe. Sinon, remplacer cette adresse dans les sources.
+3. Mettre à jour l’accueil quand un chantier avance (comité scientifique, partenariats, programme, publications).
+4. L'adresse affichée sur le site est `davidpuzos@tisselia.org`. Le projet associatif (PDF) indique encore `contact@tisselia.fr` : créer chez OVH une redirection de cette adresse vers `davidpuzos@tisselia.org`, pour que les messages envoyés à l'ancienne adresse arrivent.
 5. Vérifier que les engagements affichés sont exacts, en particulier la publication des résultats en accès libre et la séparation des comptes avec la société Tisselia.
 
 ## Publication
@@ -36,6 +36,13 @@ Le site est publié par GitHub Pages depuis la branche `main` (dossier racine), 
 * Vérifier le domaine dans les réglages du compte GitHub (Settings > Pages > Add a domain) et garder ensuite la ligne TXT `_github-pages-challenge-davidpuzos-crypto` dans la zone OVH. Cela empêche un autre compte GitHub d'utiliser le domaine si le site était un jour désactivé.
 
 Toute modification fusionnée dans `main` est en ligne une à deux minutes plus tard. Les adresses canoniques, le plan du site (`sitemap.xml`) et les images de partage supposent que le site est servi à l'adresse `https://tisselia.fr/`.
+
+### Le domaine tisselia.org
+
+Le domaine `tisselia.org` est enregistré chez Squarespace (l'ancien Google Domains), pas chez OVH. Il arrive à échéance le 11 mars 2027 : vérifier que le renouvellement automatique est activé.
+
+* Sa messagerie est Google Workspace. C'est elle qui reçoit les messages adressés à `davidpuzos@tisselia.org`.
+* Son adresse web renvoie vers un site Google Sites. Pour qu'il mène au site de l'association, modifier la règle de redirection dans le tableau de bord des domaines de Squarespace (Website, puis Domain Forwarding Rules) et lui donner pour destination `tisselia.fr`, en redirection permanente (301).
 
 ## Référencement et partage
 
@@ -112,7 +119,7 @@ Dans `outils/pages/publications.html`, ajouter un bloc dans une liste `<ul class
 
 ### Faire avancer un chantier
 
-La page de l'association liste les chantiers en cours. Chacun est un bloc de `outils/pages/association.html`. Le point qui bat signale ce qui est en cours. Quand un chantier est terminé, retirer `status--live` et changer le libellé.
+L'accueil liste les chantiers en cours. Chacun est un bloc de `outils/pages/index.html`. Le point qui bat signale ce qui est en cours. Quand un chantier est terminé, retirer `status--live` et changer le libellé.
 
 ```html
 <li class="work">
@@ -124,7 +131,7 @@ La page de l'association liste les chantiers en cours. Chacun est un bloc de `ou
 
 ## Le projet associatif
 
-Le projet associatif, *Le village et la machine*, est le fichier `assets/docs/le-village-et-la-machine-projet-associatif.pdf`. Il se télécharge depuis l'accueil, la page de recherche, la page de l'association (section « Notre projet associatif »), la page des publications et la page de contact. Le plan du site le signale aux moteurs de recherche.
+Le projet associatif, *Le village et la machine*, est le fichier `assets/docs/le-village-et-la-machine-projet-associatif.pdf`. Il se télécharge depuis l'accueil (section « Notre projet associatif »), la page de recherche, la page des publications et la page de contact. Le plan du site le signale aux moteurs de recherche.
 
 Pour publier une nouvelle version :
 
@@ -134,7 +141,7 @@ Pour publier une nouvelle version :
 
 La version en ligne a été allégée de 16,5 Mo à 6,3 Mo, sans changer son contenu, et son titre interne a été corrigé. Les images des pages sont passées à 200 points par pouce, et la couche de texte est conservée pour la recherche et les lecteurs d'écran.
 
-La couverture affichée sur la page de l'association est `assets/img/projet-associatif-couverture-480.jpg` (et sa version en double définition, `-960.jpg`). Il faut la remplacer si la couverture du document change.
+La couverture affichée sur l'accueil est `assets/img/projet-associatif-couverture-480.jpg` (et sa version en double définition, `-960.jpg`). Il faut la remplacer si la couverture du document change.
 
 ## Identité visuelle
 

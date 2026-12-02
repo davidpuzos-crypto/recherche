@@ -37,6 +37,7 @@
   <div class="wrap onpage__inner">
     <p class="onpage__label">Sur cette page</p>
     <ul class="onpage__list">
+      <li><a href="#contexte">Le contexte</a></li>
       <li><a href="#resultats">Premiers résultats</a></li>
       <li><a href="#question">La question</a></li>
       <li><a href="#axes">Les quatre axes</a></li>
@@ -61,34 +62,97 @@
   </div>
 </section>
 
+<section class="section band--ink night" id="contexte" aria-labelledby="t-contexte">
+  <span class="night__sky" aria-hidden="true"></span>
+  <svg class="night__moon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="44" cy="54" r="40" fill="#ffd84d"/><circle cx="63" cy="40" r="37" fill="#16140f"/></svg>
+  <div class="wrap">
+    <div class="night__head">
+      <p class="night__clock" aria-hidden="true" data-clock-run><span data-clock-h data-clock="03">03</span><span class="night__colon">:</span><span data-clock-m data-clock="00">00</span></p>
+      <div>
+        <h2 class="section__title" id="t-contexte">De jour comme de nuit</h2>
+        <p class="night__text">De jeunes parents s'adressent désormais quotidiennement à une IA générative pour comprendre leur enfant, se rassurer ou trancher un désaccord.</p>
+      </div>
+    </div>
+    <ul class="stats">
+      <li class="stat">
+        {{gaufre:65}}
+        <span class="stat__value"><span data-count="65">65</span> %</span>
+        <span class="stat__label">des parents utilisateurs de l'application May déclarent recourir à l'IA.</span>
+        <span class="stat__source meta">May, 2026. Enquête auprès de 1 215 futurs parents et parents d'enfants de moins de 6 ans.</span>
+      </li>
+      <li class="stat">
+        {{gaufre:54}}
+        <span class="stat__value"><span data-count="54">54</span> %</span>
+        <span class="stat__label">des parents d'enfants de 0 à 4 ans ont déjà utilisé une IA générative pour une question de santé.</span>
+        <span class="stat__source meta">Doctolib, étude INFANT, 2026.</span>
+      </li>
+      <li class="stat">
+        {{gaufre:34}}
+        <span class="stat__value"><span data-count="34">34</span> %</span>
+        <span class="stat__label">des parents d'enfants accueillis en crèche disent l'utiliser pour s'informer sur la parentalité.</span>
+        <span class="stat__source meta">Ifop pour Babilou Family, 2026.</span>
+      </li>
+    </ul>
+    <p class="note mt-l measure-l">Dans chaque grille de cent points, un point allumé représente un parent sur cent. Ces chiffres ont été produits par des entreprises de la santé et de la petite enfance, ou pour elles, et ils portent sur des usages déclarés. Ils suffisent toutefois à montrer que la question n'est plus de savoir si les parents se servent de l'IA. Il s'agit de comprendre ce que ces usages changent pour eux, pour leurs enfants et pour ceux qui les accompagnent, et ce que la machine leur répond réellement.</p>
+  </div>
+</section>
+
 <section class="section band--warm" id="resultats" aria-labelledby="t-resultats">
-  <div class="wrap split">
-    <div class="split__head--sticky">
+  <div class="wrap story">
+    <div class="story__intro">
       <p class="eyebrow">Première phase, 2025-2026</p>
       <h2 class="section__title" id="t-resultats">Ce que la première phase a montré</h2>
       <p class="section__intro">Depuis la fin de 2025, nous avons analysé des témoignages en ligne dans lesquels des mères évoquent leur recours à ChatGPT ou à d'autres agents conversationnels, mené de premiers entretiens avec des parents et des professionnels et réalisé un premier test d'audit.</p>
       <p class="section__intro">Les premiers textes issus de cette phase sont en cours de parution.</p>
       <p class="mt-s"><a class="more" href="publications.html">Suivre les publications {{icon:arrow}}</a></p>
     </div>
-    <div>
-      <ol class="findings">
-        <li class="finding">
+    <figure class="story__figure" data-story-figure>
+      <div class="tiers">
+        <svg viewBox="0 0 600 480" role="img" aria-labelledby="tiers-titre tiers-desc">
+          <title id="tiers-titre">Le tiers</title>
+          <desc id="tiers-desc">Un parent est relié à ses proches et aux professionnels. Un carré, l'IA, vient se relier à lui et forme un triangle avec les professionnels.</desc>
+          <path class="tiers__link tiers__link--near" d="M91.5 282.6L52.8 244.6M68.1 335.9L48 334.9M94.6 400.5L74.2 422.7"/>
+          <path class="tiers__link tiers__link--pro" d="M232 340H390"/>
+          <path class="tiers__link tiers__link--ai" d="M190.7 268.8L267 136"/>
+          <path class="tiers__link tiers__link--aipro" d="M427.3 272.4L341.2 136"/>
+          <g class="tiers__near"><circle cx="40" cy="232" r="18"/><circle cx="30" cy="334" r="18"/><circle cx="62" cy="436" r="18"/></g>
+          <circle class="tiers__parent" cx="150" cy="340" r="82"/>
+          <circle class="tiers__ripple" cx="470" cy="340" r="80"/>
+          <g class="tiers__pro"><circle cx="470" cy="340" r="80"/></g>
+          <rect class="tiers__ripple" x="240" y="12" width="124" height="124"/>
+          <g class="tiers__ai"><rect x="240" y="12" width="124" height="124"/></g>
+          <circle class="tiers__pulse tiers__pulse--ask" r="10"/>
+          <circle class="tiers__pulse tiers__pulse--tell" r="10"/>
+        </svg>
+        <span class="tiers__label tiers__label--ai" aria-hidden="true">L'IA</span>
+        <span class="tiers__label tiers__label--parent" aria-hidden="true">Le parent</span>
+        <span class="tiers__label tiers__label--pro" aria-hidden="true">Les professionnels</span>
+        <span class="tiers__label tiers__label--near" aria-hidden="true">Les proches</span>
+      </div>
+    </figure>
+    <div class="story__steps">
+      <ul class="findings findings--plain">
+        <li class="finding" data-story-step="1">
+          <span class="finding__mark" aria-hidden="true"></span>
           <h3 class="finding__title">L'IA fait tiers</h3>
           <p class="finding__text">Ni tout à fait un outil ni tout à fait une personne, elle renseigne comme un instrument et rassure comme le ferait un proche. Elle déplace la confiance et redistribue les places.</p>
         </li>
-        <li class="finding">
+        <li class="finding" data-story-step="1">
+          <span class="finding__mark" aria-hidden="true"></span>
           <h3 class="finding__title">Face à l'enfant, elle interprète et prescrit</h3>
           <p class="finding__text">Elle lit les signes de l'enfant, décide de la conduite à tenir et garde la trace de son histoire, autant d'opérations qui revenaient au parent.</p>
         </li>
-        <li class="finding">
+        <li class="finding" data-story-step="2">
+          <span class="finding__mark" aria-hidden="true"></span>
           <h3 class="finding__title">En consultation, l'autorité du professionnel se déplace</h3>
           <p class="finding__text">Des parents arrivent avec des inquiétudes ou des orientations déjà formulées par l'IA. La parole du professionnel devient une voix parmi d'autres.</p>
         </li>
-        <li class="finding">
+        <li class="finding" data-story-step="3">
+          <span class="finding__mark" aria-hidden="true"></span>
           <h3 class="finding__title">Des parents entourés, pour qui demander coûte</h3>
           <p class="finding__text">Ce qui conduit vers la machine, c'est moins l'isolement que ce qu'il en coûte de demander, la honte de ne pas savoir ou la crainte de déranger.</p>
         </li>
-      </ol>
+      </ul>
       <p class="note mt-s">La recherche est en cours. Ces analyses valent pour l'instant comme hypothèses, que la suite de l'enquête doit éprouver.</p>
     </div>
   </div>
