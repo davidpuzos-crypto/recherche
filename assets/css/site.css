@@ -1878,13 +1878,6 @@ mark {
   color: var(--ink-2);
 }
 
-.pub__abstract {
-  display: grid;
-  gap: 0.75em;
-  max-width: 42rem;
-  margin-top: 1rem;
-}
-
 @media (min-width: 48rem) {
   .pub {
     grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
