@@ -70,7 +70,7 @@ const ORG = SITE + '#association';
 const WEBSITE = SITE + '#site';
 const people = {
   alyse: {
-    '@type': 'Person', '@id': SITE + 'association.html#alyse-yilmaz', name: 'Alyse Yilmaz', jobTitle: 'Chercheuse',
+    '@type': 'Person', '@id': SITE + '#alyse-yilmaz', name: 'Alyse Yilmaz', jobTitle: 'Chercheuse',
     description: 'Docteure en sciences de l’information et de la communication et en psychologie sociale, cofondatrice de Tisselia Social Lab.',
     image: SITE + 'assets/img/alyse-yilmaz.jpg', affiliation: { '@id': ORG },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université Paris 8' },
@@ -78,7 +78,7 @@ const people = {
     sameAs: ['https://www.linkedin.com/in/alyse-yilmaz/'],
   },
   david: {
-    '@type': 'Person', '@id': SITE + 'association.html#david-puzos', name: 'David Puzos', jobTitle: 'Chercheur',
+    '@type': 'Person', '@id': SITE + '#david-puzos', name: 'David Puzos', jobTitle: 'Chercheur',
     description: 'Docteur en sciences de l’éducation et géographie sociale, qualifié aux fonctions de maître de conférences, cofondateur de Tisselia Social Lab.',
     image: SITE + 'assets/img/david-puzos.jpg', affiliation: { '@id': ORG },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université Rennes 2' },
@@ -90,7 +90,7 @@ const personRefs = [{ '@id': people.alyse['@id'] }, { '@id': people.david['@id']
 const orgFull = {
   '@type': ['NGO', 'ResearchOrganization'], '@id': ORG, name: 'Tisselia Social Lab', legalName: 'TISSELIA SOCIAL LAB',
   description: 'Association loi 1901 qui conduit des recherches indépendantes sur l’intelligence artificielle et les relations de soin et d’accompagnement.',
-  url: SITE, email: 'contact@tisselia.fr', foundingDate: '2025-09-23',
+  url: SITE, email: 'davidpuzos@tisselia.org', foundingDate: '2025-09-23',
   logo: { '@type': 'ImageObject', url: SITE + 'assets/img/icone-512.png', width: 512, height: 512 },
   image: SITE + 'assets/img/partage.png',
   address: { '@type': 'PostalAddress', streetAddress: '11 bis rue de Moscou', postalCode: '75008', addressLocality: 'Paris', addressCountry: 'FR' },
@@ -179,6 +179,8 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html') && (p
     .replace(/\{\{title\}\}/g, attr(meta.title))
     .replace(/\{\{description\}\}/g, attr(meta.description))
     .replace(/\{\{robots\}\}/g, meta.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1')
+    // Une page qui a déménagé renvoie vers sa nouvelle adresse, en gardant la section demandée (#…).
+    .replace(/\{\{redirect\}\}/g, meta.redirect ? `\n<link rel="canonical" href="${SITE}">\n<meta http-equiv="refresh" content="0; url=${meta.redirect}">\n<script>location.replace('${meta.redirect}' + location.hash);</script>` : '')
     .replace(/\{\{social\}\}/g, social)
     .replace(/\{\{jsonld\}\}/g, () => jsonld(meta, url))
     .replace(/\{\{v:(css|js)\}\}/g, (_, k) => versions[k])
@@ -192,13 +194,13 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html') && (p
   const [before, after] = html.split('{{content}}');
   html = typoHtml(before) + content + typoHtml(after);
   // L'accueil a une seule adresse, la racine du site.
-  html = html.replace(/href="index\.html"/g, 'href="./"');
+  html = html.replace(/href="index\.html(#[\w-]+)?"/g, (_, h) => 'href="./' + (h || '') + '"');
   if (meta.absolute) {
     // La page 404 est servie à n'importe quelle profondeur : chemins depuis la racine du site.
     html = html
       .replace(/(href|src)="assets\//g, '$1="/assets/')
       .replace(/href="(favicon\.ico|site\.webmanifest)"/g, 'href="/$1"')
-      .replace(/href="\.\/"/g, 'href="/"')
+      .replace(/href="\.\/(#[\w-]+)?"/g, (_, h) => 'href="/' + (h || '') + '"')
       .replace(/href="((?:recherche|association|publications|contact|mentions-legales)\.html(?:#[\w-]+)?)"/g, 'href="/$1"');
   }
   writeFileSync(join(OUT, meta.path), html);
@@ -208,7 +210,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html') && (p
 }
 if (sitemap.length) {
   // L'accueil d'abord, puis les pages dans l'ordre du menu.
-  const order = ['', 'recherche.html', 'association.html', 'publications.html', 'contact.html', 'mentions-legales.html'];
+  const order = ['', 'recherche.html', 'publications.html', 'contact.html', 'mentions-legales.html'];
   sitemap.sort((a, b) => order.findIndex((p) => a.includes(`<loc>${SITE}${p}</loc>`)) - order.findIndex((p) => b.includes(`<loc>${SITE}${p}</loc>`)));
   sitemap.push(`  <url><loc>${SITE}${DOC}</loc><lastmod>${TODAY}</lastmod></url>`);
   writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`);

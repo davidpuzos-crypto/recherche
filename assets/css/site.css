@@ -1901,7 +1901,18 @@ mark {
   font-family: var(--font-display);
   font-size: clamp(1.3rem, 0.6rem + 2vw, 2.4rem);
   line-height: 1.15;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+/* L'adresse tient sur une ligne : sa taille suit la largeur de la carte */
+@supports (font-size: 1cqi) {
+  .contact-card {
+    container-type: inline-size;
+  }
+
+  .contact-card__address {
+    font-size: min(2.4rem, 7.8cqi);
+  }
 }
 
 .copy-status {
@@ -2562,6 +2573,16 @@ mark {
 .card__more {
   margin-top: auto;
   padding-top: 0.35rem;
+}
+
+/* Deux cartes côte à côte : l'association et la société */
+.cards.cards--duo {
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+/* Le schéma du tiers posé sur une bande crème : son fond suit celui de la bande */
+.band--warm .story__figure {
+  background: var(--paper-warm);
 }
 
 /* Une tuile en tête de carte ou à côté d'un axe */

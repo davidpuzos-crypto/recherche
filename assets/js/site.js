@@ -395,7 +395,8 @@
           current = index;
         }
       });
-      figure.setAttribute('data-step', String(current + 1));
+      /* Chaque constat peut désigner l'état du schéma qui l'illustre (data-story-step="2") */
+      figure.setAttribute('data-step', steps[current].getAttribute('data-story-step') || String(current + 1));
       each(steps, function (step, index) {
         step.classList.toggle('is-current', index === current);
       });
