@@ -128,7 +128,7 @@ const writings = [{
 }];
 
 function jsonld(meta, url) {
-  if (meta.noindex) return '';
+  if (meta.noindex || meta.redirect) return '';
   const kind = { home: 'WebPage', research: 'WebPage', about: 'AboutPage', publications: 'CollectionPage', contact: 'ContactPage' }[meta.type] || 'WebPage';
   const page = {
     '@type': kind, '@id': url + '#page', url, name: meta.title, description: meta.description, inLanguage: 'fr-FR',
@@ -170,7 +170,8 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html') && (p
   content = typoHtml(content);
   const ogImage = meta.og_image || 'partage.png';
   const ogAlt = meta.og_image_alt || 'Tisselia Social Lab, association de recherche. Ce que l’IA fait aux relations d’accompagnement.';
-  const social = meta.noindex ? '' : `
+  // Une ancienne adresse ne garde que sa redirection : pas de balises de partage, pas de données structurées.
+  const social = meta.noindex || meta.redirect ? '' : `
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tisselia Social Lab">
@@ -191,8 +192,10 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html') && (p
   let html = layout
     .replace(/\{\{title\}\}/g, attr(meta.title))
     .replace(/\{\{description\}\}/g, attr(meta.description))
-    .replace(/\{\{robots\}\}/g, meta.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1')
+    .replace(/\{\{robots\}\}/g, meta.noindex ? 'noindex' : meta.redirect ? 'follow' : 'index, follow, max-image-preview:large, max-snippet:-1')
     // Une page qui a déménagé renvoie vers sa nouvelle adresse, en gardant la section demandée (#…).
+    // Google lit cette redirection immédiate comme une redirection permanente. Pas de noindex ici : mêlé à la balise
+    // canonique, il brouillerait le choix de l'adresse de référence.
     .replace(/\{\{redirect\}\}/g, meta.redirect ? `\n<link rel="canonical" href="${SITE}">\n<meta http-equiv="refresh" content="0; url=${meta.redirect}">\n<script>location.replace('${meta.redirect}' + location.hash);</script>` : '')
     .replace(/\{\{social\}\}/g, social)
     .replace(/\{\{jsonld\}\}/g, () => jsonld(meta, url))
@@ -217,7 +220,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html') && (p
       .replace(/href="((?:recherche|association|publications|contact|mentions-legales)\.html(?:#[\w-]+)?)"/g, 'href="/$1"');
   }
   writeFileSync(join(OUT, meta.path), html);
-  if (!meta.noindex && !process.env.ESSAI) sitemap.push(`  <url><loc>${url}</loc><lastmod>${TODAY}</lastmod></url>`);
+  if (!meta.noindex && !meta.redirect && !process.env.ESSAI) sitemap.push(`  <url><loc>${url}</loc><lastmod>${TODAY}</lastmod></url>`);
   const dashes = (html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').match(/[—–]/g) || []).length;
   report.push(`${meta.path}  ${(html.length / 1024).toFixed(1)} Ko  titre:${meta.title.length}  description:${meta.description.length}  tirets:${dashes}`);
 }
