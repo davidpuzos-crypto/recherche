@@ -13,7 +13,7 @@ Le site est fait de pages HTML simples, publiées telles quelles par GitHub Page
 | `publications.html` | Publications et reprises dans la presse |
 | `contact.html` | Devenir partenaire, nous écrire |
 | `mentions-legales.html` | Mentions légales et données personnelles |
-| `association.html` | Ancienne adresse de la page de l'association : renvoie vers l'accueil, en gardant la section demandée |
+| `association.html` | Ancienne adresse de la page de l'association : renvoie vers l'accueil, en gardant la section demandée. Google lit ce renvoi immédiat comme une redirection permanente ; la page n'a donc pas de balise noindex, qui contredirait sa balise canonique |
 | `404.html` | Page affichée quand une adresse n'existe pas |
 
 Le dossier `assets` contient la feuille de style (`css/site.css`), le script (`js/site.js`), les polices (`fonts`), les images (`img`) et le projet associatif (`docs`).
