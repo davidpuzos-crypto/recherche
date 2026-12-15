@@ -117,7 +117,17 @@ const project = {
 
 // Les textes parus, décrits aux moteurs de recherche sur la page des publications.
 const VLH = 'https://verslehaut.org/wp-content/uploads/2026/12/Grandir-a-lere-de-lIA.pdf';
+const NOTE = 'https://verslehaut.org/wp-content/uploads/2026/12/p.1-40-VLH-Plaidoyer-IA-Web.pdf';
 const writings = [{
+  '@type': 'Article', '@id': SITE + 'publications.html#nouveau-tiers',
+  headline: 'Papa, maman et ChatGPT : un nouveau tiers dans la famille ?',
+  alternativeHeadline: 'Liens, confiance et dette relationnelle chez les jeunes parents', author: personRefs,
+  datePublished: '2026-12', inLanguage: 'fr-FR', pagination: '27-33', url: NOTE + '#page=27',
+  isPartOf: {
+    '@type': 'Report', name: 'IA et parentalité. Bientôt un parent de plus ?', datePublished: '2026-12', url: NOTE,
+    publisher: [{ '@type': 'Organization', name: 'VersLeHaut', url: 'https://verslehaut.org/' }, { '@type': 'Organization', name: 'Fondation pour l’Enfance' }],
+  },
+}, {
   '@type': 'Article', '@id': SITE + 'publications.html#relation-educative',
   headline: 'Ce que l’IA fait à la relation éducative', author: personRefs,
   datePublished: '2026-11', inLanguage: 'fr-FR', pagination: '78-80', url: VLH + '#page=78',
