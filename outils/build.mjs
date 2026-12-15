@@ -119,6 +119,16 @@ const project = {
 const VLH = 'https://verslehaut.org/wp-content/uploads/2026/12/Grandir-a-lere-de-lIA.pdf';
 const NOTE = 'https://verslehaut.org/wp-content/uploads/2026/12/p.1-40-VLH-Plaidoyer-IA-Web.pdf';
 const writings = [{
+  '@type': 'Article', '@id': SITE + 'publications.html#injep',
+  headline: '« Les jeunes n’arrivent plus avec une question, ils arrivent avec une réponse »',
+  alternativeHeadline: 'Ce que l’IA générative révèle de l’accompagnement en Information Jeunesse',
+  author: [{ '@type': 'Person', name: 'Pierre Khattou' }, { '@id': people.david['@id'] }],
+  datePublished: '2026-12', inLanguage: 'fr-FR', url: 'https://injep.fr/publication/accompagner-les-jeunes-a-ladolescence/',
+  isPartOf: {
+    '@type': 'PublicationIssue', name: 'Accompagner les jeunes à l’adolescence',
+    isPartOf: { '@type': 'Periodical', name: 'Les Cahiers de l’action', publisher: { '@type': 'Organization', name: 'INJEP', url: 'https://injep.fr/' } },
+  },
+}, {
   '@type': 'Article', '@id': SITE + 'publications.html#nouveau-tiers',
   headline: 'Papa, maman et ChatGPT : un nouveau tiers dans la famille ?',
   alternativeHeadline: 'Liens, confiance et dette relationnelle chez les jeunes parents', author: personRefs,
