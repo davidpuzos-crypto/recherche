@@ -191,7 +191,7 @@
     { rootMargin: '60px' }
   );
 
-  each(doc.querySelectorAll('.wall, .frieze, .night, .story__figure, .situation, .card--tile .tile, .axis .tile'), function (el) {
+  each(doc.querySelectorAll('.wall, .frieze, .night, .story__figure, .situation, .card--tile .tile, .axis .tile, .shot__frame img'), function (el) {
     awayObserver.observe(el);
   });
 
@@ -218,7 +218,8 @@
     '.timeline',
     '.night__head',
     '.contact-card',
-    '.dossier > *'
+    '.dossier > *',
+    '.shot'
   ].join(',');
 
   var revealObserver = new IntersectionObserver(
