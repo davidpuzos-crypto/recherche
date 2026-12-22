@@ -1878,6 +1878,40 @@ mark {
   color: var(--ink-2);
 }
 
+/* La colonne de gauche : le genre du texte, sa date, puis le logo de l'éditeur */
+.pub__side {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+
+.pub__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+}
+
+/* Les logos restent en gris pour s'accorder au site, et reprennent leurs couleurs au survol */
+.pub__logos img {
+  width: auto;
+  height: 2.5rem;
+  filter: grayscale(1) brightness(0.88) contrast(1.4);
+  transition: filter 0.2s ease;
+}
+
+.pub:hover .pub__logos img,
+.pub:focus-within .pub__logos img {
+  filter: none;
+}
+
+.pub__hook {
+  max-width: 38rem;
+  margin-top: 0.6rem;
+  font-size: 1.06rem;
+  line-height: 1.5;
+}
+
 @media (min-width: 48rem) {
   .pub {
     grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
