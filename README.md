@@ -187,15 +187,25 @@ Ce qui s'anime : le mur de tuiles (les figures vivent, une tuile se retourne de 
 
 ## Photos
 
-Une tuile peut porter une photo à la place d'une figure. Dans la source d'une page, remplacer un raccourci `{{tuile:…}}` par un raccourci `{{photo:…}}`. La photo est recadrée en carré et passée en noir et blanc.
+Quatre photos d'illustration, sous licence CC0 (domaine public), sont dans `assets/img/photos` en WebP et en deux tailles. Elles viennent de [freestocks.org](https://freestocks.org) (`main-enfant`, `tasse`) et de [negativespace.co](https://negativespace.co) (`conversation`, `telephone`). La page des mentions légales le dit et précise que les personnes montrées ne participent pas aux recherches.
 
-Pour une photo dans le texte, avec sa légende.
+| Fichier | Où |
+| --- | --- |
+| `main-enfant` | Accueil, grande photo entre « Notre objet » et le projet associatif |
+| `conversation` | Accueil, « Comment nous travaillons » |
+| `telephone` | Page recherche, « En bref » |
+| `tasse` | Page recherche, « La restitution » |
+
+Pour remplacer une photo, garder le même nom et les deux largeurs (700 et 1400 pixels, 1200 et 2400 pour la grande). Choisir de préférence des mains, des dos ou des scènes sans visage identifiable, surtout avec des enfants.
+
+Une photo apparaît sous un volet jaune qui glisse, puis fait un très lent travelling. Les réglages sont dans `assets/css/site.css` (classes `.shot`). Sans animations, elle est simplement là. Le code d'une photo :
 
 ```html
-<figure class="photo">
-  <span class="photo__frame"><img src="assets/img/nom-de-la-photo.jpg" alt="Ce que montre la photo"></span>
-  <figcaption>Légende et crédit de la photo.</figcaption>
+<figure class="shot shot--card">
+  <span class="shot__frame"><img src="assets/img/photos/nom-700.webp" srcset="assets/img/photos/nom-700.webp 700w, assets/img/photos/nom-1400.webp 1400w" sizes="(min-width: 56rem) 30rem, 92vw" width="1400" height="933" alt="Ce que montre la photo" loading="lazy" decoding="async"></span>
 </figure>
 ```
 
-Les photos se rangent dans `assets/img`. Une largeur de 1 600 pixels suffit.
+`shot--card` la pose sur un aplat de couleur, `shot--band` en fait une grande image d'un bord à l'autre.
+
+Une tuile des mosaïques peut aussi porter une photo à la place d'une figure : dans la source d'une page, remplacer un raccourci `{{tuile:…}}` par un raccourci `{{photo:…}}`. La photo est recadrée en carré et passée en noir et blanc.
