@@ -1905,6 +1905,28 @@ mark {
   filter: none;
 }
 
+.pub__sub {
+  margin-top: 0.35rem;
+  max-width: 38rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* Le nom d'une revue tient lieu de logo quand elle n'en propose pas d'utilisable */
+.pub__wordmark {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  transition: color 0.2s ease;
+}
+
+.pub:hover .pub__wordmark,
+.pub:focus-within .pub__wordmark {
+  color: var(--ink);
+}
+
 .pub__hook {
   max-width: 38rem;
   margin-top: 0.6rem;
