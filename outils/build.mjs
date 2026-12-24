@@ -119,6 +119,16 @@ const project = {
 const VLH = 'https://verslehaut.org/wp-content/uploads/2026/12/Grandir-a-lere-de-lIA.pdf';
 const NOTE = 'https://verslehaut.org/wp-content/uploads/2026/12/p.1-40-VLH-Plaidoyer-IA-Web.pdf';
 const writings = [{
+  '@type': 'ScholarlyArticle', '@id': SITE + 'publications.html#refsicom',
+  headline: 'Ce que mesurent les politiques d’inclusion numérique',
+  alternativeHeadline: 'Des moyens distribués aux libertés réelles : proposition d’une méthode d’évaluation par les capabilités',
+  author: [{ '@id': people.david['@id'] }, { '@id': people.alyse['@id'] }],
+  datePublished: '2026-12', inLanguage: 'fr-FR', url: 'https://refsicom.org/1735',
+  isPartOf: {
+    '@type': 'PublicationIssue', issueNumber: '19',
+    isPartOf: { '@type': 'Periodical', name: 'REFSICOM, Recherches Francophones en Sciences de l’Information et de la Communication' },
+  },
+}, {
   '@type': 'Article', '@id': SITE + 'publications.html#injep',
   headline: '« Les jeunes n’arrivent plus avec une question, ils arrivent avec une réponse »',
   alternativeHeadline: 'Ce que l’IA générative révèle de l’accompagnement en Information Jeunesse',
